@@ -1,9 +1,10 @@
 name: indicators
 
-# Тричі на добу приблизно за 70 хв до перевірок Claude (07:07, 15:07, 23:07 Київ).
-# GitHub може запускати розклад із затримкою до ~1 год — тому запас.
+# 00:10 UTC — одразу після закриття денної свічки, за 30 хв до перевірки умов Claude (00:40 UTC);
+# ще тричі на добу — для огляду і сайту. GitHub може запускати розклад із затримкою — перевірка це враховує.
 on:
   schedule:
+    - cron: "10 0 * * *"         # UTC, головний запуск для перевірки умов
     - cron: "57 3,11,19 * * *"   # UTC
   workflow_dispatch:               # ручний запуск: Actions → indicators → Run workflow
     inputs:
@@ -59,6 +60,12 @@ jobs:
 
       - name: Compute indicators (public market data, no keys)
         run: node src/compute.js
+      - name: Check alert conditions (thresholds from config/alerts.json)
+        run: |
+          if git fetch --depth=1 origin setups:refs/remotes/origin/setups 2>/dev/null; then
+            git show origin/setups:data/setups_journal.csv > "$RUNNER_TEMP/setups_journal.csv" || rm -f "$RUNNER_TEMP/setups_journal.csv"
+          fi
+          SETUPS_JOURNAL="$RUNNER_TEMP/setups_journal.csv" node src/alerts.js
       - name: Draw charts
         run: python src/plot.py
 

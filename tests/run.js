@@ -151,5 +151,35 @@ console.log("7. Захист журналів (guard.sh)");
   ok(sh(["restore", "results", "data/journal.csv:data/journal.csv"], wk) === 1, "origin недоступний → зупинка, не перший запуск");
 }
 
+console.log("11. Перевірка умов у коді (alerts.js)");
+{
+  const A = require("../src/alerts.js");
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config", "alerts.json"), "utf8"));
+  const DAY = 864e5, HOUR = 36e5, day0 = Date.UTC(2026, 10, 30), now = day0 + 40 * 60e3;
+  const ser = (n, f = () => ({})) => { const s = { t: [], h: [], l: [], c: [], v: [] }; for (let i = 0; i < n; i++) { const t = day0 - (n - 1 - i) * DAY, x = { h: 101, l: 99, c: 100, v: 1000, ...f(i, n) }; s.t.push(t); for (const k of ["h", "l", "c", "v"]) s[k].push(x[k]); } return s; };
+  const hr = (pct) => { const h = { src: "Binance", t: [], h: [], l: [], c: [] }; for (let i = 0; i < 72; i++) { const t = day0 - (71 - i) * HOUR, c = i === 71 ? 100 * (1 + pct / 100) : 100; h.t.push(t); h.h.push(c); h.l.push(c); h.c.push(c); } return h; };
+  const base = (o = {}) => ({
+    latest: { generated_utc: new Date(day0 + 10 * 60e3).toISOString(), errors: [], warnings: [], assets: { BTC: { intraday: { max_up_24h_pct: 1, max_down_24h_pct: -1 } }, SOL: { intraday: { max_up_24h_pct: 12, max_up_utc: "x", max_down_24h_pct: -1 } }, RSR: { intraday: { max_up_24h_pct: 1, max_down_24h_pct: -1 } } } },
+    journal: A.parseCsv("run_utc;asset;type;from;to;close;candle_utc;source\n2026-11-30T00:10:00Z;BTC;composite;нейтральний;ведмежий;100;2026-11-29;b\n2026-11-30T00:10:00Z;BTC;macd_hist;+;−;100;2026-11-29;b\n2026-11-29T00:10:00Z;RSR;composite;нейтральний;бичачий;1;2026-11-28;b\n2026-11-30T00:10:00Z;RSR;source;Binance;Kraken;1;2026-11-29;k"),
+    hourly: { BTC: hr(6), SOL: hr(3), RSR: hr(-14) },
+    series: { BTC: ser(40, (i, n) => (i === n - 2 ? { v: 2500, h: 120 } : {})), SOL: ser(40), RSR: ser(40) },
+    setups: A.parseCsv("run_utc;asset;tf;event;side;entry;stop;t1;t2;r;candle_utc\n2026-11-29T23:07:00Z;SOL;1d;вхід;лонг;100;95;105;110;;2026-11-29\n2026-11-29T23:07:00Z;SOL;1h;вхід;лонг;100;95;105;110;;x\n2026-11-28T10:07:00Z;BTC;1d;вхід;лонг;100;95;105;110;;2026-11-27"),
+    ...o,
+  });
+  const o = A.build(base(), cfg, now), k = (kind, asset) => o.alerts.filter(a => a.kind === kind && a.asset === asset);
+  ok(o.closed_candle_utc === "2026-11-29", "закрита свічка = вчора");
+  ok(k("сигнал", "BTC").length === 1 && k("сигнал", "BTC")[0].to === "ведмежий", "composite за закриту свічку — сигнал; macd_hist — ні");
+  ok(k("сигнал", "RSR").length === 0, "сигнал позавчорашньої свічки не повторюється; тип source — не сигнал");
+  ok(k("ціна 24 год", "BTC").length === 1 && k("ціна 24 год", "RSR").length === 0, "поріг групи: BTC 6 % ≥ 5 %; RSR −14 % < 15 %");
+  ok(k("внутрішньодобовий рух", "SOL").length === 1, "SOL: сплеск +12 % при поточних +3 % → внутрішньодобовий рух");
+  ok(k("обсяг", "BTC").length === 1 && k("обсяг", "RSR").length === 0, "обсяг ×2,5 у BTC; RSR (розширений) обсяг не перевіряється");
+  ok(k("30 днів", "BTC").some(a => a.direction === "новий максимум"), "BTC: новий 30-денний максимум");
+  ok(k("сетап", "SOL").length === 1 && k("сетап", "BTC").length === 0, "сетап 1d у вікні — так; 1h і старий — ні");
+  const o2 = A.build(base({ setups: null, hourly: {} }), cfg, now);
+  ok(o2.not_checked.some(x => x.startsWith("сетапи")) && o2.not_checked.some(x => x.startsWith("BTC: ціна 24 год")), "немає даних → «не перевірено», а не тиша");
+  const o3 = A.build(base({ latest: { ...base().latest, warnings: ["ZIL: звірка: розбіжність"] } }), cfg, now);
+  ok(o3.alerts.some(a => a.kind === "дані" && a.asset === "ZIL"), "попередження даних потрапляє в сповіщення");
+}
+
 console.log(`\nРезультат: ${pass} пройшло, ${fail} не пройшло`);
 process.exit(fail ? 1 : 0);

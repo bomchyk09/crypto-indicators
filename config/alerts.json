@@ -1,0 +1,16 @@
+{
+  "_comment": "Пороги перевірки умов (дзеркало документа проєкту claude/26_CRYPTO_ALERTS.md, розділи «Пороги»). Змінювати лише разом із 26 і за словом користувача.",
+  "groups": {
+    "core":     { "name": "BTC/ETH",           "coins": ["BTC", "ETH"], "price_pct": 5,  "volume_x": 2, "range30": true },
+    "main":     { "name": "основний список",   "coins": ["SOL", "ATOM", "AVAX", "JUP", "NEAR", "ONDO"], "price_pct": 10, "volume_x": 2 },
+    "extended": { "name": "розширений список", "price_pct": 15 }
+  },
+  "broad_move_min": 8,
+  "journal_signals": {
+    "composite": ["бичачий", "ведмежий"],
+    "donchian":  ["пробій вгору"],
+    "rsi_zone":  ["перекупленість", "перепроданість"],
+    "ta_level":  ["пробито опір", "пробито підтримку"]
+  },
+  "setups": { "window_minutes": 1455, "entries_tf": ["1d", "4h"], "exits_tf": ["1d"] }
+}
