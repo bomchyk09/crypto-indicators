@@ -4,6 +4,9 @@ const fs = require("fs");
 const path = require("path");
 const IND = require("./engine.js");
 const S = require("../docs/js/strategy.js");
+const CAVEATS = require("./caveats.js");
+// Контрольна група: ліквідні монети, яких НЕМАЄ в config.json, — перевірка правил 1d поза вибраним списком
+const CONTROL = ["XRP", "DOGE", "LTC", "BCH", "ETC", "XLM", "UNI", "AAVE", "ARB", "OP", "ICP", "SHIB"];
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "backtest"); fs.mkdirSync(OUT, { recursive: true });
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
@@ -51,6 +54,18 @@ async function series(sym, tf) {
     } catch (e) { res.errors.push(`${sym}: ${e.message}`); }
     await new Promise(r => setTimeout(r, 400));
   }
+  // Контрольна група (лише 1d): ті самі правила на монетах поза списком
+  const ctl = [], ctlCoins = {};
+  for (const sym of CONTROL.filter(x => !CFG.assets.includes(x))) {
+    try {
+      const d = await series(sym, "1d"); if (d.c.length < 260) throw new Error(`мало свічок (${d.c.length})`);
+      const out = S.run(d, IND.all(d), null);
+      ctl.push(...out.trades.map(t => ({ ...t, sym }))); ctlCoins[sym] = { n: out.stats.all.n, avgR: out.stats.all.avgR };
+    } catch (e) { res.errors.push(`контроль ${sym}: ${e.message}`); }
+    await new Promise(r => setTimeout(r, 300));
+  }
+  if (ctl.length) { const cs = S.stats(ctl), cr = S.stats(ctl.filter(t => t.tIn >= Date.now() - 365 * 864e5)); res.control_1d = { coins: ctlCoins, all: cs.all, long: cs.long, short: cs.short, last365: cr.all }; }
+  res.caveats = CAVEATS;
   for (const tf of ["1h", "4h", "1d"]) {
     const st = S.stats(allTrades[tf]);
     const recent = S.stats(allTrades[tf].filter(t => t.tIn >= Date.now() - 365 * 864e5));
@@ -64,6 +79,8 @@ async function series(sym, tf) {
   for (const tf of ["1h", "4h", "1d"]) { const x = res.tf[tf]; md += `| ${tf} | ${x.all.n} | ${f(x.all.win)} | ${f(x.all.avgR)} | ${f(x.all.totalR)} | ${f(x.all.pf)} | ${f(x.all.maxDDR)} | ${x.long.n} / ${f(x.long.avgR)} | ${x.short.n} / ${f(x.short.avgR)} | ${x.last365.n} / ${f(x.last365.avgR)} |\n`; }
   md += `\nПеріоди: 1h — останні ~41 день, 4h — ~166 днів, 1d — уся історія монети. На 1h і 4h мало угод на монету — висновки по окремій монеті ненадійні.\n\n## По монетах (сер. R, кількість угод)\n\n| Монета | 1h | 4h | 1d |\n|---|---|---|---|\n`;
   for (const [s, v] of Object.entries(res.coins)) md += `| ${s} | ${f(v["1h"]?.avgR)} (${v["1h"]?.n ?? 0}) | ${f(v["4h"]?.avgR)} (${v["4h"]?.n ?? 0}) | ${f(v["1d"]?.avgR)} (${v["1d"]?.n ?? 0}) |\n`;
+  if (res.control_1d) { const c = res.control_1d, m = res.tf["1d"].all; md += `\n## Контрольна група — монети поза списком (1d)\n\n${Object.keys(c.coins).join(", ")}. Список: ${m.n} угод, сер. R ${f(m.avgR)}; контроль: ${c.all.n} угод, сер. R ${f(c.all.avgR)}, виграшних ${f(c.all.win)} %; останні 365 д: ${c.last365.n} / ${f(c.last365.avgR)}. Якщо на контролі перевага зникає — результат списку, ймовірно, завищений вибором монет.\n`; }
+  md += `\n## Обмеження методу\n\n${CAVEATS.map(x => `- ${x}`).join("\n")}\n`;
   md += `\nПомилки: ${res.errors.length ? res.errors.join("; ") : "немає"}.\n`;
   fs.writeFileSync(path.join(OUT, "strategy.md"), md);
   console.log(JSON.stringify(res.tf, null, 1)); if (res.errors.length) console.log(res.errors.join("\n"));

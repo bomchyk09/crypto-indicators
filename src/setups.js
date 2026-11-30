@@ -1,5 +1,6 @@
 // Живі сетапи за правилами docs/js/strategy.js (ті самі, що на сайті) по всіх монетах і ТФ 1h / 4h / 1d.
 // Порівнює з попереднім запуском: нові входи, виходи (з результатом у R), відкриті позиції.
+// Біржа: Binance, резерв — Kraken (усі ТФ монети з однієї біржі; зміна біржі → події цього запуску не пишуться).
 // Пише data/setups.json, data/setups_state.json, дописує data/setups_journal.csv. Лише публічні дані, без торгівлі.
 const fs = require("fs");
 const path = require("path");
@@ -12,12 +13,35 @@ const TF = { "1h": 3600e3, "4h": 4 * 3600e3, "1d": 864e5 }, HTF = { "1h": "4h", 
 const r = (x, n = 6) => (x == null || !isFinite(x) ? null : +(+x).toPrecision(n));
 const iso = t => new Date(t).toISOString().slice(0, 16).replace("T", " ");
 
-async function klines(sym, tf) {
-  const u = `https://data-api.binance.vision/api/v3/klines?symbol=${sym}USDT&interval=${tf}&limit=1000`;
+async function getJSON(u) {
   const res = await fetch(u, { headers: { "User-Agent": "crypto-indicators-bot" } });
-  if (!res.ok) throw new Error(`${tf} HTTP ${res.status}`);
-  const k = await res.json();
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+async function binance(sym, tf) {
+  const k = await getJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${sym}USDT&interval=${tf}&limit=1000`);
+  if (!Array.isArray(k) || !k.length) throw new Error("порожня відповідь");
   return { t: k.map(x => x[0]), o: k.map(x => +x[1]), h: k.map(x => +x[2]), l: k.map(x => +x[3]), c: k.map(x => +x[4]), v: k.map(x => +x[7]) };
+}
+// Резерв: Kraken (до 720 свічок; BTC → XBT). Обсяг у $ = обсяг × VWAP.
+async function kraken(sym, tf) {
+  const iv = { "1h": 60, "4h": 240, "1d": 1440 }[tf];
+  const j = await getJSON(`https://api.kraken.com/0/public/OHLC?pair=${sym === "BTC" ? "XBT" : sym}USD&interval=${iv}`);
+  if (j.error && j.error.length) throw new Error("Kraken: " + j.error.join(","));
+  const k = j.result[Object.keys(j.result).find(x => x !== "last")];
+  return { t: k.map(x => x[0] * 1000), o: k.map(x => +x[1]), h: k.map(x => +x[2]), l: k.map(x => +x[3]), c: k.map(x => +x[4]), v: k.map(x => +x[6] * +x[5]) };
+}
+// Усі три ТФ монети — з ОДНІЄЇ біржі (інакше 1h/4h/1d не узгоджені): Binance, а якщо хоч один ТФ недоступний — Kraken.
+async function coinData(sym) {
+  const errs = [];
+  for (const [name, f] of [["Binance", binance], ["Kraken", kraken]]) {
+    try {
+      const d = {};
+      for (const tf of ["1d", "4h", "1h"]) { d[tf] = await f(sym, tf); if (d[tf].c.length < 250) throw new Error(`${tf}: мало свічок (${d[tf].c.length})`); await new Promise(z => setTimeout(z, 150)); }
+      return { src: name, d, errs };
+    } catch (e) { errs.push(`${name}: ${e.message}`); }
+  }
+  throw new Error(errs.join(" | "));
 }
 async function fng() {
   try {
@@ -37,12 +61,13 @@ async function fng() {
     rules: "вхід: оцінка перетинає ±3 + старший ТФ згоден (1h→4h, 4h→1d); стоп 2 ATR (1R); ціль 1 = 1R (половина, стоп у беззбиток); ціль 2 = 3R; вихід — розворот Supertrend або оцінка через 0",
     reliability: "Перевага на історії: 1d — так (невелика), 1h — ≈ 0, 4h — ні. Див. гілку backtest/strategy.md.",
     fear_greed: await fng(),
-    events: [], open: [], coins: {}, errors: [],
+    events: [], open: [], coins: {}, errors: [], warnings: [],
   };
   const state = {}, journal = [];
   for (const sym of CFG.assets.map(x => (typeof x === "string" ? x : x.symbol))) {
     try {
-      const d = {}; for (const tf of ["1d", "4h", "1h"]) { d[tf] = await klines(sym, tf); await new Promise(z => setTimeout(z, 150)); }
+      const { src, d, errs } = await coinData(sym);
+      if (errs.length) out.warnings.push(`${sym}: основна біржа недоступна (${errs.join(" | ")}) — дані з ${src}`);
       const R = {}; for (const tf in d) R[tf] = IND.all(d[tf]);
       out.coins[sym] = {};
       for (const tf of ["1h", "4h", "1d"]) {
@@ -52,17 +77,20 @@ async function fng() {
         const cur = S.current(x, R[tf], htf, res, N - 1);
         const o = res.open;
         const key = `${sym}|${tf}`;
-        state[key] = o ? { side: o.side, tIn: o.tIn } : null;
+        state[key] = o ? { side: o.side, tIn: o.tIn, src } : { src };
         const bt = edge.coins?.[sym]?.[tf];
         const info = {
-          state: cur.kind, title: cur.title, price: r(x.c[N]), composite: R[tf].comp[N - 1], htf_composite: htf ? htf[N - 1] : null,
+          source: src, state: cur.kind, title: cur.title, price: r(x.c[N]), composite: R[tf].comp[N - 1], htf_composite: htf ? htf[N - 1] : null,
           bt_coin: bt ? { n: bt.n, win: bt.win, avgR: bt.avgR } : null,
         };
         if (o) Object.assign(info, { side: o.side > 0 ? "лонг" : "шорт", entry: r(o.pIn), stop: r(o.stop), t1: r(o.t1), t2: r(o.t2), half_taken: !!o.half, r_now: o.rNow, entered_utc: iso(o.tIn) });
         out.coins[sym][tf] = info;
         if (o) out.open.push({ asset: sym, tf, ...info });
-        if (prev) {
-          const p = prev[key];
+        const p0 = prev ? prev[key] : null;
+        const p = p0 && p0.tIn ? p0 : null;           // попередня ВІДКРИТА позиція (null — не було)
+        const srcChanged = !!(p0 && p0.src && p0.src !== src);
+        if (srcChanged) out.warnings.push(`${sym} ${tf}: біржа змінилась ${p0.src} → ${src} — входи/виходи в цьому запуску не записано (позиції перераховано на новій біржі)`);
+        if (prev && !srcChanged) {
           if (o && (!p || p.tIn !== o.tIn)) {
             const ev = { kind: "вхід", asset: sym, tf, side: info.side, entry: info.entry, stop: info.stop, t1: info.t1, t2: info.t2, candle_utc: iso(o.tIn) };
             out.events.push(ev); journal.push([out.generated_utc, sym, tf, "вхід", info.side, ev.entry, ev.stop, ev.t1, ev.t2, "", ev.candle_utc].join(";"));
@@ -93,6 +121,7 @@ async function fng() {
   md += `## Відкриті позиції за правилами (${out.open.length})\n\n| Монета | ТФ | Бік | Вхід | Стоп | Ціль 1 | Ціль 2 | Зараз, R | Ця монета/ТФ на історії: угод, сер. R |\n|---|---|---|---|---|---|---|---|---|\n`;
   for (const o of out.open.sort((a, b) => ["1d", "4h", "1h"].indexOf(a.tf) - ["1d", "4h", "1h"].indexOf(b.tf))) md += `| ${o.asset} | ${o.tf} | ${o.side} | ${f(o.entry)} | ${f(o.stop)}${o.half_taken ? " (б/з)" : ""} | ${f(o.t1)} | ${f(o.t2)} | ${f(o.r_now)} | ${o.bt_coin ? `${o.bt_coin.n}, ${f(o.bt_coin.avgR)}` : "–"} |\n`;
   md += `\nПомилки: ${out.errors.length ? out.errors.join("; ") : "немає"}.\n`;
+  if (out.warnings.length) md += `\nПопередження: ${out.warnings.join("; ")}.\n`;
   fs.writeFileSync(path.join(DATA, "setups.md"), md);
   console.log(`events ${out.events.length}, open ${out.open.length}, errors ${out.errors.length}`);
   if (!Object.keys(out.coins).length) process.exit(1);

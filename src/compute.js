@@ -1,10 +1,13 @@
 // Отримує денні свічки, рахує індикатори (engine.js), визначає переходи станів (сигнали),
-// пише data/latest.json, data/series_<SYM>.json (для графіків), data/state.json, data/journal.csv.
+// пише data/latest.json, data/series_<SYM>.json (для графіків), data/state.json, data/journal.csv,
+// data/levels.json, data/hourly.json, data/deriv_history.json. Перед сигналами — перевірка якості даних (quality.js).
 // Лише публічні ринкові дані, без ключів і без торгівлі.
 const fs = require("fs");
 const path = require("path");
 const IND = require("./engine.js");
 const { analyze } = require("./ta.js");
+const Q = require("./quality.js");
+const { derivatives } = require("./derivs.js");
 
 const ROOT = path.join(__dirname, "..");
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
@@ -36,6 +39,29 @@ async function fromKraken(a) {
 async function fromCoinbase(a) {
   const k = (await getJSON(`https://api.exchange.coinbase.com/products/${a.coinbase}/candles?granularity=86400`)).slice().reverse();
   return { src: `Coinbase ${a.coinbase}`, t: k.map(x => x[0] * 1000), o: k.map(x => +x[3]), h: k.map(x => +x[2]), l: k.map(x => +x[1]), c: k.map(x => +x[4]), v: k.map(x => +x[5] * +x[4]) };
+}
+
+// Друге джерело для звірки закриття (інша біржа, ніж основна).
+async function secondSource(a, primaryName) {
+  for (const f of [fromCoinbase, fromKraken, fromBinance]) {
+    const name = f.name.replace("from", "");
+    if (name === primaryName) continue;
+    try { const d = await f(a); if (d.c.length) return { d, name }; } catch {}
+  }
+  return null;
+}
+
+// Годинні свічки (останні 72 год) для точного внутрішньодобового руху: Binance → Kraken.
+async function hourly(a) {
+  try {
+    const k = await getJSON(`https://data-api.binance.vision/api/v3/klines?symbol=${a.binance}&interval=1h&limit=72`);
+    return { src: "Binance", t: k.map(x => x[0]), h: k.map(x => +x[2]), l: k.map(x => +x[3]), c: k.map(x => +x[4]) };
+  } catch {
+    const j = await getJSON(`https://api.kraken.com/0/public/OHLC?pair=${a.kraken}&interval=60`);
+    if (j.error && j.error.length) throw new Error("Kraken: " + j.error.join(","));
+    const k = j.result[Object.keys(j.result).find(x => x !== "last")].slice(-72);
+    return { src: "Kraken", t: k.map(x => x[0] * 1000), h: k.map(x => +x[2]), l: k.map(x => +x[3]), c: k.map(x => +x[4]) };
+  }
 }
 
 // Тикер → пари на біржах (BTC на Kraken — XBT).
@@ -94,7 +120,8 @@ function values(R, d, i) {
 (async () => {
   const statePath = path.join(DATA, "state.json");
   const prev = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : {};
-  const out = { generated_utc: new Date().toISOString(), note: "Остання (поточна) денна свічка ще формується; сигнали рахуються по закритих свічках.", assets: {}, signals: [], errors: [] };
+  const out = { generated_utc: new Date().toISOString(), note: "Остання (поточна) денна свічка ще формується; сигнали рахуються по закритих свічках.", assets: {}, signals: [], errors: [], warnings: [] };
+  const hourlyAll = {};
   const next = {};
   // Рівні ТА попереднього запуску — для сигналу «пробій найближчого рівня» (26: «Технічний аналіз монет»)
   const lvPath = path.join(DATA, "levels.json");
@@ -113,17 +140,39 @@ function values(R, d, i) {
       const d = await candles(a);
       const R = IND.all(d);
       const N = d.c.length - 1, iClosed = N - 1; // N — поточна свічка, iClosed — остання закрита
-      const st = states(R, d, iClosed);
-      next[a.symbol] = st;
-      closes[a.symbol] = { t: d.t.slice(0, N), c: d.c.slice(0, N) };
+      const cdate = new Date(d.t[iClosed]).toISOString().slice(0, 10);
+      const srcName = d.src.split(" ")[0];
+      // ЯКІСТЬ ДАНИХ (до сигналів): свіжість, пропуски, нулі, стрибки + звірка закриття з другою біржею
+      const q = Q.checkDaily(d, Date.parse(out.generated_utc));
+      const sec = await secondSource(a, srcName);
+      const cc = Q.crossCheck(d.c[iClosed], cdate, sec?.d, sec?.name);
       const was = prev[a.symbol];
-      if (was) for (const k of Object.keys(st)) if (was[k] !== undefined && was[k] !== st[k]) {
-        const s = { asset: a.symbol, type: k, from: was[k], to: st[k], close: px(d.c[iClosed]), candle_utc: new Date(d.t[iClosed]).toISOString().slice(0, 10) };
-        out.signals.push(s);
-        journal.push([out.generated_utc, a.symbol, k, was[k], st[k], s.close, s.candle_utc].join(";"));
+      const srcChanged = !!(was && was._src && was._src !== srcName);
+      const problems = [...q.errors, ...(cc.status === "розбіжність" ? [`закриття ${cdate} відрізняється від ${cc.source} на ${cc.diff_pct} % (межа ${cc.limit_pct} %)`] : [])];
+      const quality = { ok: !problems.length, errors: problems, warnings: [...q.warnings, ...(cc.status === "недоступно" ? [`звірка: ${cc.note}`] : [])], cross_check: cc, source_changed: srcChanged ? `${was._src} → ${srcName}` : null };
+      for (const w of quality.warnings) out.warnings.push(`${a.symbol}: ${w}`);
+      const st = states(R, d, iClosed);
+      closes[a.symbol] = { t: d.t.slice(0, N), c: d.c.slice(0, N) };
+      const emit = quality.ok && !srcChanged; // сигнали лише на перевірених даних і без зміни біржі
+      if (!quality.ok) {
+        out.errors.push(`${a.symbol}: дані не пройшли перевірку — ${problems.join("; ")} (сигнали не рахувались, стан не змінено)`);
+        next[a.symbol] = was || { ...st, _src: srcName };
+      } else next[a.symbol] = { ...st, _src: srcName };
+      if (srcChanged && quality.ok) {
+        // Інша біржа = інші ціна й обсяг: переходи станів у цьому запуску можуть бути наслідком зміни джерела
+        out.warnings.push(`${a.symbol}: джерело змінилось ${was._src} → ${srcName} — переходи станів у цьому запуску не записано, базу оновлено`);
+        journal.push([out.generated_utc, a.symbol, "source", was._src, srcName, px(d.c[iClosed]), cdate, srcName].join(";"));
       }
+      if (emit && was) for (const k of Object.keys(st)) if (was[k] !== undefined && was[k] !== st[k]) {
+        const s = { asset: a.symbol, type: k, from: was[k], to: st[k], close: px(d.c[iClosed]), candle_utc: cdate, source: srcName };
+        out.signals.push(s);
+        journal.push([out.generated_utc, a.symbol, k, was[k], st[k], s.close, s.candle_utc, srcName].join(";"));
+      }
+      let intra = null;
+      try { const h = await hourly(a); intra = Q.intraday(h); if (intra) intra.source = h.src; hourlyAll[a.symbol] = h; }
+      catch (e) { out.warnings.push(`${a.symbol}: годинні свічки недоступні — ${e.message}`); }
       out.assets[a.symbol] = {
-        source: d.src, candles: d.c.length, last_closed_utc: new Date(d.t[iClosed]).toISOString().slice(0, 10),
+        source: d.src, quality, intraday: intra, candles: d.c.length, last_closed_utc: cdate,
         live: values(R, d, N), closed: values(R, d, iClosed), states: st, ta: analyze(a.symbol, R, d, N, BT),
         levels: { fib90: Object.fromEntries(Object.entries(R.fib).map(([k, v]) => [k, px(v)])), pivot: Object.fromEntries(Object.entries(R.pivot).map(([k, v]) => [k, px(v)])), poc90: px(R.vp.poc), rsi_divergence: R.div },
       };
@@ -132,18 +181,21 @@ function values(R, d, i) {
       {
         const T = out.assets[a.symbol].ta, cd = out.assets[a.symbol].last_closed_utc, c = d.c[iClosed];
         const pl = prevLv[a.symbol];
-        if (pl && pl.closed_utc < cd) {
+        if (!quality.ok) { if (pl) nextLv[a.symbol] = pl; } // рівні — лише з перевірених даних; інакше лишаємо попередні
+        else {
+        if (emit && pl && pl.closed_utc < cd) {
           let br = null;
           if (pl.res != null && c > pl.res) br = { from: `опір ${pl.res}`, to: "пробито опір", next: T.resistances?.[0]?.price ?? null };
           else if (pl.sup != null && c < pl.sup) br = { from: `підтримка ${pl.sup}`, to: "пробито підтримку", next: T.supports?.[0]?.price ?? null };
           if (br) {
             const s = { asset: a.symbol, type: "ta_level", from: br.from, to: br.to, close: px(c), candle_utc: cd, next_level: br.next };
             out.signals.push(s);
-            journal.push([out.generated_utc, a.symbol, "ta_level", br.from, br.to, s.close, cd].join(";"));
+            journal.push([out.generated_utc, a.symbol, "ta_level", br.from, br.to, s.close, cd, srcName].join(";"));
           }
         }
-        // зберігаємо рівні, лише поки свічка не змінилась або вона нова: значення до наступного закриття
-        nextLv[a.symbol] = { closed_utc: cd, sup: T.supports?.[0]?.price ?? null, res: T.resistances?.[0]?.price ?? null, saved_utc: out.generated_utc };
+        // рівні цього запуску — база для порівняння з наступною закритою свічкою
+        nextLv[a.symbol] = { closed_utc: cd, sup: T.supports?.[0]?.price ?? null, res: T.resistances?.[0]?.price ?? null, saved_utc: out.generated_utc, source: srcName };
+        }
       }
       const S = 150, s0 = d.c.length - S, sl = x => x.slice(s0).map(v => (isFinite(v) ? +(+v).toPrecision(8) : null));
       fs.writeFileSync(path.join(DATA, `series_${a.symbol}.json`), JSON.stringify({
@@ -158,11 +210,16 @@ function values(R, d, i) {
     }
     await new Promise(r => setTimeout(r, 1200)); // ввічлива пауза між запитами (ліміти публічних API)
   }
+  // Деривативи по монетах (funding, OI) — один зріз на запуск; помилка не зупиняє бота
+  try { out.derivatives = await derivatives(Object.keys(out.assets), path.join(DATA, "deriv_history.json"), out.generated_utc); }
+  catch (e) { out.derivatives = { error: e.message }; }
+  if (out.derivatives?.error) out.warnings.push(`деривативи: ${out.derivatives.error}`);
+  fs.writeFileSync(path.join(DATA, "hourly.json"), JSON.stringify(hourlyAll));
   fs.writeFileSync(path.join(DATA, "latest.json"), JSON.stringify(out, null, 1));
   fs.writeFileSync(statePath, JSON.stringify(next, null, 1));
   fs.writeFileSync(lvPath, JSON.stringify(nextLv, null, 1));
   const jp = path.join(DATA, "journal.csv");
-  const HEAD = "run_utc;asset;type;from;to;close;candle_utc";
+  const HEAD = "run_utc;asset;type;from;to;close;candle_utc;source";
   if (!fs.existsSync(jp)) fs.writeFileSync(jp, HEAD + "\n");
   else { const lines = fs.readFileSync(jp, "utf8").split("\n"); if (lines[0] !== HEAD) { lines[0] = HEAD; fs.writeFileSync(jp, lines.join("\n")); } }
   if (journal.length) fs.appendFileSync(jp, journal.join("\n") + "\n");
@@ -173,6 +230,7 @@ function values(R, d, i) {
     composite: { "бичачий": 1, "ведмежий": -1 }, rsi_zone: { "перекупленість": 1, "перепроданість": 1 },
     price_vs_sma200: { "вище": 1, "нижче": -1 }, sma50_vs_sma200: { "золотий хрест": 1, "хрест смерті": -1 },
     supertrend: { "лонг": 1, "шорт": -1 }, donchian: { "пробій вгору": 1, "пробій вниз": -1 }, tsmom: { "+3": 1, "−3": -1 },
+    ta_level: { "пробито опір": 1, "пробито підтримку": -1 },
     cmf: { "приплив": 1, "відплив": -1 }, ichimoku: { "над хмарою": 1, "під хмарою": -1 }, macd_hist: { "+": 1, "−": -1 },
   };
   const base = {};
@@ -189,7 +247,8 @@ function values(R, d, i) {
     for (const hz of [1, 7]) {
       if (i + hz >= x.c.length) { if (hz === 7) pending++; continue; }
       const f = x.c[i + hz] / x.c[i] - 1, b = base[asset][hz];
-      for (const k of [key, dir > 0 ? "УСІ БИЧАЧІ" : "УСІ ВЕДМЕЖІ"]) {
+      // ta_level — окремий рядок табло, у зведені «УСІ …» не входить (щоб не змінювати їх порівнянність з бектестом)
+      for (const k of type === "ta_level" ? [key] : [key, dir > 0 ? "УСІ БИЧАЧІ" : "УСІ ВЕДМЕЖІ"]) {
         const c_ = ((card[k] ??= {})[hz] ??= { n: 0, hit: 0, baseHit: 0, excess: 0 });
         c_.n++; c_.hit += Math.sign(f) === dir; c_.baseHit += dir > 0 ? b.up : 1 - b.up; c_.excess += dir * (f - b.mean);
       }

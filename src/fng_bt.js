@@ -88,6 +88,7 @@ function summ(ex, hits, base) { // ex — надлишки у п.п.; hits — 1
   md += `## Денна стратегія: результат угод залежно від індексу в день входу\n\n| Бік | Зона | Угод | Виграш, % | Сер. R | PF |\n|---|---|---|---|---|---|\n`;
   for (const [side, rows] of Object.entries(res.filter)) for (const x of rows) md += `| ${side} | ${x.zone} | ${x.n} | ${f(x.win)} | ${f(x.avgR)} | ${f(x.pf)} |\n`;
   md += `\nЗастереження: дні в одній зоні йдуть серіями, тому t завищене (перекриття вікон); індекс — один на весь ринок, тож альткоїни не є незалежними спостереженнями. Помилки: ${res.errors.length ? res.errors.join("; ") : "немає"}.\n`;
+  md += `\n## Обмеження методу\n\n${require("./caveats.js").map(x => `- ${x}`).join("\n")}\n`;
   fs.writeFileSync(path.join(OUT, "fng.md"), md);
   console.log(md.slice(0, 3000));
 })();

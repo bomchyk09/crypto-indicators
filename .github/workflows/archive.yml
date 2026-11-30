@@ -1,0 +1,61 @@
+name: archive
+
+# Щоденна копія журналів у гілку archive З ІСТОРІЄЮ (без force-push).
+# Гілки results і setups перезаписуються кожним запуском — якщо їх колись буде зіпсовано,
+# журнали можна відновити з archive (git log / git show archive:<файл>).
+on:
+  schedule:
+    - cron: "41 4 * * *"           # UTC, щодня після ранкового запуску індикаторів
+  workflow_dispatch: {}
+
+permissions:
+  contents: write                  # лише запис у гілку archive цього репозиторію
+
+concurrency:
+  group: archive
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Collect journals
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/new"
+          git fetch --depth=1 origin +results:refs/remotes/origin/results +setups:refs/remotes/origin/setups
+          for f in data/journal.csv data/state.json data/levels.json data/scorecard.json; do
+            git show "origin/results:$f" > "$RUNNER_TEMP/new/$(basename "$f")" 2>/dev/null || rm -f "$RUNNER_TEMP/new/$(basename "$f")"
+          done
+          for f in data/setups_journal.csv data/setups_state.json; do
+            git show "origin/setups:$f" > "$RUNNER_TEMP/new/$(basename "$f")" 2>/dev/null || rm -f "$RUNNER_TEMP/new/$(basename "$f")"
+          done
+          test -s "$RUNNER_TEMP/new/journal.csv" && test -s "$RUNNER_TEMP/new/setups_journal.csv"
+      - name: Commit to archive branch (history kept)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP" && rm -rf arc && mkdir arc && cd arc
+          git init -q
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin archive >/dev/null 2>&1; then
+            git fetch -q --depth=1 origin archive && git checkout -q -b archive FETCH_HEAD
+            # Журнал в архіві не може зменшитись: якщо новий коротший — це ознака зіпсованої гілки, не перезаписуємо
+            for j in journal.csv setups_journal.csv; do
+              if [ -f "$j" ] && [ "$(wc -l < "$RUNNER_TEMP/new/$j")" -lt "$(wc -l < "$j")" ]; then
+                echo "::error::archive: $j у робочій гілці коротший за архівний — архів не змінюю"; exit 1
+              fi
+            done
+          else
+            git checkout -q --orphan archive
+          fi
+          cp "$RUNNER_TEMP"/new/* .
+          git add -A
+          if git diff --cached --quiet; then echo "без змін"; exit 0; fi
+          git commit -q -m "archive $(date -u +%Y-%m-%d)"
+          git push -q origin archive
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

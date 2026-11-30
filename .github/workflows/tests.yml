@@ -1,0 +1,21 @@
+name: tests
+
+# Автотести бота без мережі (синтетичні свічки, tests/stub.js) — на кожну зміну коду.
+# Якщо тести не пройшли, зміну не можна вважати готовою: бот може видавати хибні сигнали.
+on:
+  push:
+    paths: ["src/**", "docs/js/**", "tests/**", ".github/workflows/**", "config.json"]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run tests (Node з образу ubuntu-latest, як в інших workflow бота)
+        run: node --version && node tests/run.js

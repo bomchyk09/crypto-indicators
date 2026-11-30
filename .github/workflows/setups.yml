@@ -1,7 +1,7 @@
 name: setups
 
 # Щогодини: живі входи/виходи за правилами strategy.js на 1h / 4h / 1d по всіх монетах.
-# Результат — гілка setups (перезаписується). Лише публічні дані Binance, без ключів і без торгівлі.
+# Результат — гілка setups (перезаписується). Публічні дані Binance (резерв — Kraken), без ключів і без торгівлі.
 on:
   schedule:
     - cron: "7 * * * *"            # UTC, щогодини о :07 (після закриття годинної свічки)
@@ -20,20 +20,20 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Restore state, journal and backtest stats
+      - name: Restore state, journal and backtest stats (guarded)
         run: |
           mkdir -p data
-          if git fetch --depth=1 origin +setups:refs/remotes/origin/setups 2>/dev/null; then
-            git show origin/setups:data/setups_state.json > data/setups_state.json || rm -f data/setups_state.json
-            git show origin/setups:data/setups_journal.csv > data/setups_journal.csv || rm -f data/setups_journal.csv
-          fi
+          bash src/guard.sh restore setups data/setups_state.json:data/setups_state.json data/setups_journal.csv:data/setups_journal.csv
           if git fetch --depth=1 origin +backtest:refs/remotes/origin/backtest 2>/dev/null; then
             git show origin/backtest:strategy.json > data/strategy_bt.json || rm -f data/strategy_bt.json
           fi
       - name: Live setups (public market data, no keys)
         run: node src/setups.js
+      - name: Journal must only grow
+        run: bash src/guard.sh check data/setups_journal.csv.restored data/setups_journal.csv
       - name: Publish setups branch
         run: |
+          rm -f "$GITHUB_WORKSPACE"/data/*.restored
           cd "$RUNNER_TEMP" && rm -rf out && mkdir -p out/data && cd out
           git init -q -b setups
           cp "$GITHUB_WORKSPACE"/data/setups* data/

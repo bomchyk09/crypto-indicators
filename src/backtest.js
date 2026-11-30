@@ -84,7 +84,7 @@ const bucket = (key, per) => (acc[key] ??= {})[per] ??= { n: 0, assets: new Set(
 const periodOf = t => [t < SPLIT ? "train" : "test", ...(t >= LAST365 ? ["last365"] : [])];
 
 (async () => {
-  const meta = { generated_utc: new Date().toISOString(), split: "2024-01-01", horizons: H, min_n: MIN_N, assets: {}, errors: [] };
+  const meta = { caveats: require("./caveats.js"), generated_utc: new Date().toISOString(), split: "2024-01-01", horizons: H, min_n: MIN_N, assets: {}, errors: [] };
   let SIG = null;
   for (const sym of CFG.assets) {
     try {
@@ -169,6 +169,7 @@ const periodOf = t => [t < SPLIT ? "train" : "test", ...(t >= LAST365 ? ["last36
   md += `**Як читати.** «Надлишок» — середня зміна ціни за 7 днів після сигналу мінус звичайна зміна за 7 днів для тієї ж монети в тому ж періоді (п.п.). «Влучання» — частка випадків, коли ціна пішла в очікуваний бік; поруч — те саме для звичайного дня. t ≥ 2 — різниця навряд чи випадкова (випадки однієї монети перекриваються в часі, тож t завищене — вимога суворіша, ніж виглядає). Стан ринку, не прогноз і не порада.\n\n`;
   md += `| Сигнал | Бік | Вердикт | Останній рік так само? | Перевірка: n | Надлишок 7 д, п.п. | t | Влучання / звичайний, % | Навчання: надлишок | Останні 365 д: надлишок |\n|---|---|---|---|---|---|---|---|---|---|\n`;
   for (const v of verdicts) md += `| ${v.name} | ${dirTxt(v.dir)} | ${v.verdict} | ${v.last365_same_side} | ${f(v.test7?.n)} | ${f(v.dir === 0 ? v.test7?.vol_excess : v.test7?.excess)} | ${f(v.test7?.t)} | ${v.dir ? `${f(v.test7?.hit)} / ${f(v.test7?.base_hit)}` : "—"} | ${f(v.dir === 0 ? v.train7?.vol_excess : v.train7?.excess)} | ${f(v.dir === 0 ? v.last365_7?.vol_excess : v.last365_7?.excess)} |\n`;
+  md += `\n## Обмеження методу\n\n${meta.caveats.map(x => `- ${x}`).join("\n")}\n`;
   md += `\nДля сигналів волатильності (±) «надлишок» — наскільки модуль руху за 7 днів більший, ніж звичайно.\n\nПомилки: ${meta.errors.length ? meta.errors.join("; ") : "немає"}.\n`;
   fs.writeFileSync(path.join(OUT, "report.md"), md);
   console.log(`assets: ${Object.keys(meta.assets).length}; signals: ${verdicts.length}; errors: ${meta.errors.length}`);
