@@ -41,14 +41,18 @@ async function fromCoinbase(a) {
   return { src: `Coinbase ${a.coinbase}`, t: k.map(x => x[0] * 1000), o: k.map(x => +x[3]), h: k.map(x => +x[2]), l: k.map(x => +x[1]), c: k.map(x => +x[4]), v: k.map(x => +x[5] * +x[4]) };
 }
 
-// Друге джерело для звірки закриття (інша біржа, ніж основна).
-async function secondSource(a, primaryName) {
+// Звірка закриття з іншими біржами: перша, що має свічку цієї дати (Coinbase → Kraken → Binance, крім основної).
+async function crossCheckAll(a, primaryName, close, date) {
+  let last = { status: "недоступно", note: "друга біржа не має цієї пари" };
   for (const f of [fromCoinbase, fromKraken, fromBinance]) {
     const name = f.name.replace("from", "");
     if (name === primaryName) continue;
-    try { const d = await f(a); if (d.c.length) return { d, name }; } catch {}
+    let d = null; try { d = await f(a); } catch { continue; }
+    const cc = Q.crossCheck(close, date, d, name);
+    if (cc.status !== "недоступно") return cc;
+    last = cc;
   }
-  return null;
+  return last;
 }
 
 // Годинні свічки (останні 72 год) для точного внутрішньодобового руху: Binance → Kraken.
@@ -144,8 +148,7 @@ function values(R, d, i) {
       const srcName = d.src.split(" ")[0];
       // ЯКІСТЬ ДАНИХ (до сигналів): свіжість, пропуски, нулі, стрибки + звірка закриття з другою біржею
       const q = Q.checkDaily(d, Date.parse(out.generated_utc));
-      const sec = await secondSource(a, srcName);
-      const cc = Q.crossCheck(d.c[iClosed], cdate, sec?.d, sec?.name);
+      const cc = await crossCheckAll(a, srcName, d.c[iClosed], cdate);
       const was = prev[a.symbol];
       const srcChanged = !!(was && was._src && was._src !== srcName);
       const problems = [...q.errors, ...(cc.status === "розбіжність" ? [`закриття ${cdate} відрізняється від ${cc.source} на ${cc.diff_pct} % (межа ${cc.limit_pct} %)`] : [])];

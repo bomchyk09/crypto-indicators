@@ -93,6 +93,14 @@ console.log("4. Погані дані → сигнали не рахуються
   ok(L.errors.length === 3, "три записи в errors[]", JSON.stringify(L.errors));
 }
 
+console.log("4а. Coinbase відстає → звірка з Kraken");
+{
+  const d = sandbox(["BTC"]);
+  run(d, "compute.js", { coinbaseLag: ["BTC"] });
+  const cc = J(d, "latest.json").assets.BTC.quality.cross_check;
+  ok(cc.status === "ок" && cc.source === "Kraken", "звірка перейшла на Kraken", JSON.stringify(cc));
+}
+
 console.log("5. Зміна біржі (Binance недоступний → Kraken)");
 {
   const d = sandbox();

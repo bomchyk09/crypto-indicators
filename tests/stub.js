@@ -6,6 +6,7 @@
 //   gap             — {TICKER: N} — прибрати свічку N днів тому (перевірка пропусків)
 //   stale           — {TICKER: N} — останні N днів не віддавати (зупинка торгів)
 //   zeroVol         — тикери з нульовим обсягом за останні 5 днів
+//   coinbaseLag     — тикери, для яких Coinbase не має вчорашньої свічки (звірка має перейти на Kraken)
 const fs = require("fs");
 const SC = process.env.STUB_SCENARIO ? JSON.parse(fs.readFileSync(process.env.STUB_SCENARIO, "utf8")) : {};
 const DAY = 864e5, HOUR = 3600e3;
@@ -62,7 +63,9 @@ global.fetch = async (url, init = {}) => {
   }
   if (u.host === "api.exchange.coinbase.com") {
     const sym = u.pathname.split("/")[2].replace(/-USD$/, "");
-    return resp(series(sym, DAY, 300, { ...opts(sym), shift: SC.coinbaseShiftPct?.[sym] || 0 }).reverse().map(x => [x.t / 1000, x.l, x.h, x.o, x.c, x.v]));
+    let cb = series(sym, DAY, 300, { ...opts(sym), shift: SC.coinbaseShiftPct?.[sym] || 0 });
+    if ((SC.coinbaseLag || []).includes(sym)) cb = cb.slice(0, -2); // Coinbase відстає: немає вчорашньої й сьогоднішньої свічки
+    return resp(cb.reverse().map(x => [x.t / 1000, x.l, x.h, x.o, x.c, x.v]));
   }
   if (u.host === "fapi.binance.com") return resp({ msg: "Service unavailable from a restricted location" }, 451);
   if (u.host === "api.hyperliquid.xyz") {
