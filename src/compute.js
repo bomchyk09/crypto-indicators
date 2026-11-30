@@ -121,6 +121,8 @@ function values(R, d, i) {
   };
 }
 
+const ICHI_RULE = 25; // версія правила хмари Ішимоку в state.json (_ichi); див. engine.js
+
 (async () => {
   const statePath = path.join(DATA, "state.json");
   const prev = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : {};
@@ -160,13 +162,18 @@ function values(R, d, i) {
       if (!quality.ok) {
         out.errors.push(`${a.symbol}: дані не пройшли перевірку — ${problems.join("; ")} (сигнали не рахувались, стан не змінено)`);
         next[a.symbol] = was || { ...st, _src: srcName };
-      } else next[a.symbol] = { ...st, _src: srcName };
+      } else next[a.symbol] = { ...st, _src: srcName, _ichi: ICHI_RULE };
       if (srcChanged && quality.ok) {
         // Інша біржа = інші ціна й обсяг: переходи станів у цьому запуску можуть бути наслідком зміни джерела
         out.warnings.push(`${a.symbol}: джерело змінилось ${was._src} → ${srcName} — переходи станів у цьому запуску не записано, базу оновлено`);
         journal.push([out.generated_utc, a.symbol, "source", was._src, srcName, px(d.c[iClosed]), cdate, srcName].join(";"));
       }
-      if (emit && was) for (const k of Object.keys(st)) if (was[k] !== undefined && was[k] !== st[k]) {
+      // Зміна правила хмари (зсув 26 → 25, 30.11.2026): стан ichimoku, збережений за старим правилом, не порівнюється —
+      // інакше в журнал потрапив би «перехід», спричинений не ринком, а зміною формули. Базу оновлено, далі — як звичайно.
+      const ichiOld = !!(was && was._ichi !== ICHI_RULE);
+      if (emit && was && ichiOld && was.ichimoku !== undefined && was.ichimoku !== st.ichimoku)
+        out.warnings.push(`${a.symbol}: ichimoku ${was.ichimoku} → ${st.ichimoku} — через зміну правила хмари (зсув 25), не сигнал; базу оновлено`);
+      if (emit && was) for (const k of Object.keys(st)) if (was[k] !== undefined && was[k] !== st[k] && !(k === "ichimoku" && ichiOld)) {
         const s = { asset: a.symbol, type: k, from: was[k], to: st[k], close: px(d.c[iClosed]), candle_utc: cdate, source: srcName };
         out.signals.push(s);
         journal.push([out.generated_utc, a.symbol, k, was[k], st[k], s.close, s.candle_utc, srcName].join(";"));

@@ -199,5 +199,21 @@ console.log("12. Еталонні значення індикаторів (не�
   }
 }
 
+console.log("13. Зміна правила хмари Ішимоку (26 → 25): разовий «перехід» не потрапляє в журнал");
+{
+  const d = sandbox(["BTC"]);
+  run(d, "compute.js", { nowOffsetDays: -1 });
+  const sp = path.join(d, "data", "state.json");
+  const ichiRows = () => lines(d, "journal.csv").filter(r => r.split(";")[2] === "ichimoku").length;
+  const fake = (withRule) => { const s = J(d, "state.json"); const cur = s.BTC.ichimoku; s.BTC.ichimoku = cur === "над хмарою" ? "під хмарою" : "над хмарою"; if (withRule) s.BTC._ichi = 25; else delete s.BTC._ichi; fs.writeFileSync(sp, JSON.stringify(s)); };
+  ok(J(d, "state.json").BTC._ichi === 25, "стан позначено правилом _ichi: 25");
+  const before = ichiRows(); fake(false); run(d, "compute.js", {});
+  ok(ichiRows() === before, "старий стан (без _ichi) → переходу ichimoku в журналі немає");
+  ok(J(d, "latest.json").warnings.some(w => w.includes("зміну правила хмари")), "попередження про зміну правила");
+  ok(J(d, "state.json").BTC._ichi === 25, "базу оновлено під нове правило");
+  fake(true); run(d, "compute.js", {});
+  ok(ichiRows() === before + 1, "стан за новим правилом → звичайний перехід записується");
+}
+
 console.log(`\nРезультат: ${pass} пройшло, ${fail} не пройшло`);
 process.exit(fail ? 1 : 0);

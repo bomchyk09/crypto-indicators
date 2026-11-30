@@ -2,7 +2,7 @@
 """Еталонні значення індикаторів для tests/run.js (розділ «Еталони»).
 
 Незалежна від docs/js/engine.js реалізація за класичними формулами (Вайлдер, Боллінджер,
-Лейн, Ламберт, Чайкін, Кельтнер/StockCharts, TradingView для Supertrend і Ішимоку).
+Лейн, Ламберт, Чайкін, Кельтнер/StockCharts, TradingView для Supertrend і Ішимоку — зсув хмари 25).
 Свічки — детермінований випадковий блукач (numpy, seed 20261130), 400 днів.
 Запуск: python3 tests/make_reference.py  → tests/fixtures/reference.json
 Перегенеровувати лише свідомо: еталон — це те, з чим звіряється рушій, а не його копія.
@@ -79,8 +79,8 @@ R["diP"], R["diN"] = 100 * wilder(pdm, 14) / atr_dm, 100 * wilder(ndm, 14) / atr
 R["adx"] = wilder(100 * (R["diP"] - R["diN"]).abs() / (R["diP"] + R["diN"]), 14)
 dc = lambda n: (H.rolling(n).max() + L.rolling(n).min()) / 2
 R["tenkan"], R["kijun"] = dc(9), dc(26)
-R["spanA"] = ((R["tenkan"] + R["kijun"]) / 2).shift(26)  # хмара під поточним баром (зсув 26, як у рушії)
-R["spanB"] = dc(52).shift(26)
+R["spanA"] = ((R["tenkan"] + R["kijun"]) / 2).shift(25)  # хмара під поточним баром: offset = displacement − 1 = 25 (вбудований Ішимоку TradingView)
+R["spanB"] = dc(52).shift(25)
 R["obv"] = (np.sign(C.diff()).fillna(0) * V).cumsum()
 mfv = ((C - L) - (H - C)) / (H - L) * V
 R["cmf"] = mfv.rolling(20).sum() / V.rolling(20).sum()
