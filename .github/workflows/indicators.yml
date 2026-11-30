@@ -54,6 +54,7 @@ jobs:
           if git fetch --depth=1 origin results:refs/remotes/origin/results 2>/dev/null; then
             git show origin/results:data/state.json > data/state.json || rm -f data/state.json
             git show origin/results:data/journal.csv > data/journal.csv || rm -f data/journal.csv
+            git show origin/results:data/levels.json > data/levels.json || rm -f data/levels.json
             echo "restored: $(ls data)"
           fi
           if git fetch --depth=1 origin backtest:refs/remotes/origin/backtest 2>/dev/null; then

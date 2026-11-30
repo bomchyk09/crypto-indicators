@@ -51,6 +51,8 @@ async function candles(a) {
 }
 
 const r = (x, n = 2) => (x == null || !isFinite(x) ? null : +(+x).toFixed(n));
+// Ціна з 6 значущими цифрами: r(x, 4) обрізав дешеві монети (RSR 0.001231 → 0.0012) — хибні пробої рівнів.
+const px = x => (x == null || !isFinite(x) ? null : +(+x).toPrecision(6));
 
 // Стани, переходи між якими — сигнали (логіка «перехід, а не перебування», як у 26).
 function states(R, d, i) {
@@ -76,7 +78,7 @@ function states(R, d, i) {
 
 function values(R, d, i) {
   return {
-    close: r(d.c[i], 4), sma7: r(R.sma7[i]), sma30: r(R.sma30[i]), sma50: r(R.sma50[i]), sma200: r(R.sma200[i]), ema21: r(R.ema21[i]), ema50: r(R.ema50[i]),
+    close: px(d.c[i]), sma7: r(R.sma7[i]), sma30: r(R.sma30[i]), sma50: r(R.sma50[i]), sma200: r(R.sma200[i]), ema21: r(R.ema21[i]), ema50: r(R.ema50[i]),
     mayer: r(R.mayer[i], 3), macd: r(R.macd[i], 4), macd_signal: r(R.macdSig[i], 4), macd_hist: r(R.macdHist[i], 4),
     rsi14: r(R.rsi[i], 1), rsi7: r(R.rsi7[i], 1), stoch_rsi: r(R.stochRsiK[i], 1), stoch_k: r(R.stochK[i], 1), stoch_d: r(R.stochD[i], 1), williams_r: r(R.willR[i], 1), cci: r(R.cci[i], 0), roc14: r(R.roc[i], 2),
     bb_low: r(R.bbLo[i]), bb_up: r(R.bbUp[i]), bb_pctb: r(R.bbPctB[i], 2), bb_width: r(R.bbWidth[i], 2), kc_low: r(R.kcLo[i]), kc_up: r(R.kcUp[i]),
@@ -93,6 +95,10 @@ function values(R, d, i) {
   const prev = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : {};
   const out = { generated_utc: new Date().toISOString(), note: "Остання (поточна) денна свічка ще формується; сигнали рахуються по закритих свічках.", assets: {}, signals: [], errors: [] };
   const next = {};
+  // Рівні ТА попереднього запуску — для сигналу «пробій найближчого рівня» (26: «Технічний аналіз монет»)
+  const lvPath = path.join(DATA, "levels.json");
+  const prevLv = fs.existsSync(lvPath) ? JSON.parse(fs.readFileSync(lvPath, "utf8")) : {};
+  const nextLv = {};
   // Надійність сигналів із бектесту (якщо workflow підклав data/bt.json)
   let BT = null;
   try {
@@ -111,7 +117,7 @@ function values(R, d, i) {
       closes[a.symbol] = { t: d.t.slice(0, N), c: d.c.slice(0, N) };
       const was = prev[a.symbol];
       if (was) for (const k of Object.keys(st)) if (was[k] !== undefined && was[k] !== st[k]) {
-        const s = { asset: a.symbol, type: k, from: was[k], to: st[k], close: r(d.c[iClosed], 4), candle_utc: new Date(d.t[iClosed]).toISOString().slice(0, 10) };
+        const s = { asset: a.symbol, type: k, from: was[k], to: st[k], close: px(d.c[iClosed]), candle_utc: new Date(d.t[iClosed]).toISOString().slice(0, 10) };
         out.signals.push(s);
         journal.push([out.generated_utc, a.symbol, k, was[k], st[k], s.close, s.candle_utc].join(";"));
       }
@@ -120,6 +126,24 @@ function values(R, d, i) {
         live: values(R, d, N), closed: values(R, d, iClosed), states: st, ta: analyze(a.symbol, R, d, N, BT),
         levels: { fib90: Object.fromEntries(Object.entries(R.fib).map(([k, v]) => [k, r(v)])), pivot: Object.fromEntries(Object.entries(R.pivot).map(([k, v]) => [k, r(v)])), poc90: r(R.vp.poc), rsi_divergence: R.div },
       };
+      // ПРОБІЙ РІВНЯ ТА: щойно закрилась нова денна свічка — порівнюємо її закриття з найближчими
+      // підтримкою/опором, збереженими попереднім запуском (до закриття). Один рядок у journal.csv.
+      {
+        const T = out.assets[a.symbol].ta, cd = out.assets[a.symbol].last_closed_utc, c = d.c[iClosed];
+        const pl = prevLv[a.symbol];
+        if (pl && pl.closed_utc < cd) {
+          let br = null;
+          if (pl.res != null && c > pl.res) br = { from: `опір ${pl.res}`, to: "пробито опір", next: T.resistances?.[0]?.price ?? null };
+          else if (pl.sup != null && c < pl.sup) br = { from: `підтримка ${pl.sup}`, to: "пробито підтримку", next: T.supports?.[0]?.price ?? null };
+          if (br) {
+            const s = { asset: a.symbol, type: "ta_level", from: br.from, to: br.to, close: px(c), candle_utc: cd, next_level: br.next };
+            out.signals.push(s);
+            journal.push([out.generated_utc, a.symbol, "ta_level", br.from, br.to, s.close, cd].join(";"));
+          }
+        }
+        // зберігаємо рівні, лише поки свічка не змінилась або вона нова: значення до наступного закриття
+        nextLv[a.symbol] = { closed_utc: cd, sup: T.supports?.[0]?.price ?? null, res: T.resistances?.[0]?.price ?? null, saved_utc: out.generated_utc };
+      }
       const S = 150, s0 = d.c.length - S, sl = x => x.slice(s0).map(v => (isFinite(v) ? +(+v).toPrecision(8) : null));
       fs.writeFileSync(path.join(DATA, `series_${a.symbol}.json`), JSON.stringify({
         symbol: a.symbol, source: d.src, t: d.t.slice(s0), o: sl(d.o), h: sl(d.h), l: sl(d.l), c: sl(d.c), v: sl(d.v),
@@ -129,11 +153,13 @@ function values(R, d, i) {
     } catch (e) {
       out.errors.push(`${a.symbol}: ${e.message}`);
       if (prev[a.symbol]) next[a.symbol] = prev[a.symbol];
+      if (prevLv[a.symbol]) nextLv[a.symbol] = prevLv[a.symbol];
     }
     await new Promise(r => setTimeout(r, 1200)); // ввічлива пауза між запитами (ліміти публічних API)
   }
   fs.writeFileSync(path.join(DATA, "latest.json"), JSON.stringify(out, null, 1));
   fs.writeFileSync(statePath, JSON.stringify(next, null, 1));
+  fs.writeFileSync(lvPath, JSON.stringify(nextLv, null, 1));
   const jp = path.join(DATA, "journal.csv");
   const HEAD = "run_utc;asset;type;from;to;close;candle_utc";
   if (!fs.existsSync(jp)) fs.writeFileSync(jp, HEAD + "\n");
