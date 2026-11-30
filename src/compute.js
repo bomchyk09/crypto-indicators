@@ -51,7 +51,8 @@ async function candles(a) {
 }
 
 const r = (x, n = 2) => (x == null || !isFinite(x) ? null : +(+x).toFixed(n));
-// Ціна з 6 значущими цифрами: r(x, 4) обрізав дешеві монети (RSR 0.001231 → 0.0012) — хибні пробої рівнів.
+// Ціна (і всі величини в одиницях ціни: SMA, EMA, BB, ATR, MACD, рівні) — 6 значущих цифр.
+// r(x, 2/4) обрізав дешеві монети (RSR 0.001231 → 0.0012, SMA50 → 0) — хибні пробої й нулі.
 const px = x => (x == null || !isFinite(x) ? null : +(+x).toPrecision(6));
 
 // Стани, переходи між якими — сигнали (логіка «перехід, а не перебування», як у 26).
@@ -78,15 +79,15 @@ function states(R, d, i) {
 
 function values(R, d, i) {
   return {
-    close: px(d.c[i]), sma7: r(R.sma7[i]), sma30: r(R.sma30[i]), sma50: r(R.sma50[i]), sma200: r(R.sma200[i]), ema21: r(R.ema21[i]), ema50: r(R.ema50[i]),
-    mayer: r(R.mayer[i], 3), macd: r(R.macd[i], 4), macd_signal: r(R.macdSig[i], 4), macd_hist: r(R.macdHist[i], 4),
+    close: px(d.c[i]), sma7: px(R.sma7[i]), sma30: px(R.sma30[i]), sma50: px(R.sma50[i]), sma200: px(R.sma200[i]), ema21: px(R.ema21[i]), ema50: px(R.ema50[i]),
+    mayer: r(R.mayer[i], 3), macd: px(R.macd[i]), macd_signal: px(R.macdSig[i]), macd_hist: px(R.macdHist[i]),
     rsi14: r(R.rsi[i], 1), rsi7: r(R.rsi7[i], 1), stoch_rsi: r(R.stochRsiK[i], 1), stoch_k: r(R.stochK[i], 1), stoch_d: r(R.stochD[i], 1), williams_r: r(R.willR[i], 1), cci: r(R.cci[i], 0), roc14: r(R.roc[i], 2),
-    bb_low: r(R.bbLo[i]), bb_up: r(R.bbUp[i]), bb_pctb: r(R.bbPctB[i], 2), bb_width: r(R.bbWidth[i], 2), kc_low: r(R.kcLo[i]), kc_up: r(R.kcUp[i]),
-    atr14: r(R.atr[i]), atr_pct: r(R.atrPct[i], 2), rvol30: r(R.rvol[i], 1),
-    adx: r(R.adx[i], 1), di_plus: r(R.diP[i], 1), di_minus: r(R.diN[i], 1), psar: r(R.psar[i]), supertrend: r(R.supertrend[i]), donchian_low: r(R.donLo[i]), donchian_high: r(R.donHi[i]),
-    tenkan: r(R.tenkan[i]), kijun: r(R.kijun[i]), span_a: r(R.spanA[i]), span_b: r(R.spanB[i]),
+    bb_low: px(R.bbLo[i]), bb_up: px(R.bbUp[i]), bb_pctb: r(R.bbPctB[i], 2), bb_width: r(R.bbWidth[i], 2), kc_low: px(R.kcLo[i]), kc_up: px(R.kcUp[i]),
+    atr14: px(R.atr[i]), atr_pct: r(R.atrPct[i], 2), rvol30: r(R.rvol[i], 1),
+    adx: r(R.adx[i], 1), di_plus: r(R.diP[i], 1), di_minus: r(R.diN[i], 1), psar: px(R.psar[i]), supertrend: px(R.supertrend[i]), donchian_low: px(R.donLo[i]), donchian_high: px(R.donHi[i]),
+    tenkan: px(R.tenkan[i]), kijun: px(R.kijun[i]), span_a: px(R.spanA[i]), span_b: px(R.spanB[i]),
     composite_score: R.comp[i], tsmom: R.tsmom[i], z20: r(R.z20[i], 2), hurst128: r(R.hurst[i], 3),
-    obv_change_20d: r(R.obv[i] - R.obv[i - 20], 0), cmf20: r(R.cmf[i], 3), mfi14: r(R.mfi[i], 1), vwap20: r(R.vwap20[i]), vol_ratio20: r(R.volRatio[i], 2),
+    obv_change_20d: r(R.obv[i] - R.obv[i - 20], 0), cmf20: r(R.cmf[i], 3), mfi14: r(R.mfi[i], 1), vwap20: px(R.vwap20[i]), vol_ratio20: r(R.volRatio[i], 2),
   };
 }
 
@@ -124,7 +125,7 @@ function values(R, d, i) {
       out.assets[a.symbol] = {
         source: d.src, candles: d.c.length, last_closed_utc: new Date(d.t[iClosed]).toISOString().slice(0, 10),
         live: values(R, d, N), closed: values(R, d, iClosed), states: st, ta: analyze(a.symbol, R, d, N, BT),
-        levels: { fib90: Object.fromEntries(Object.entries(R.fib).map(([k, v]) => [k, r(v)])), pivot: Object.fromEntries(Object.entries(R.pivot).map(([k, v]) => [k, r(v)])), poc90: r(R.vp.poc), rsi_divergence: R.div },
+        levels: { fib90: Object.fromEntries(Object.entries(R.fib).map(([k, v]) => [k, px(v)])), pivot: Object.fromEntries(Object.entries(R.pivot).map(([k, v]) => [k, px(v)])), poc90: px(R.vp.poc), rsi_divergence: R.div },
       };
       // ПРОБІЙ РІВНЯ ТА: щойно закрилась нова денна свічка — порівнюємо її закриття з найближчими
       // підтримкою/опором, збереженими попереднім запуском (до закриття). Один рядок у journal.csv.
