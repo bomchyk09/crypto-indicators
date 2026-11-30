@@ -1,0 +1,53 @@
+name: watchdog
+
+# Сторож бота: одразу повідомляє про збій, а не чекає нічної перевірки Claude.
+# 1) Будь-який робочий workflow завершився з помилкою → issue «Збій: <workflow>» зі згадкою власника
+#    (GitHub надсилає лист і сповіщення в застосунку). Повтор збою — коментар у тому самому issue.
+#    Наступний успішний запуск того ж workflow закриває issue з позначкою «відновлено».
+# 2) Раз на 2 год: дані застаріли (бот не запускався — напр., GitHub вимкнув розклад) → issue «Застарілі дані: …».
+# Жодних ключів: лише GITHUB_TOKEN цього репозиторію з правом на issues.
+on:
+  workflow_run:
+    workflows: [indicators, setups, backtest, archive, tests]
+    types: [completed]
+  schedule:
+    - cron: "29 */2 * * *"         # UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Workflow result → issue
+        if: ${{ github.event_name == 'workflow_run' }}
+        env:
+          WF: ${{ github.event.workflow_run.name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          URL: ${{ github.event.workflow_run.html_url }}
+          EVENT: ${{ github.event.workflow_run.event }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          case "$CONCLUSION" in
+            failure|timed_out|startup_failure) bash src/watchdog.sh open "Збій: $WF" "Workflow **$WF** завершився зі статусом \`$CONCLUSION\` (запуск: $EVENT, коміт ${SHA:0:7}).
+          Журнал: $URL
+          Нові результати цього workflow не опубліковано; у гілках лишились попередні. Перевірка умов Claude покаже «⚠ бот»." ;;
+            success) bash src/watchdog.sh close "Збій: $WF" "Відновлено: успішний запуск $URL" ;;
+            *) echo "Статус $CONCLUSION — без дій" ;;
+          esac
+      - name: Data freshness → issue
+        if: ${{ github.event_name != 'workflow_run' }}
+        run: bash src/watchdog.sh freshness

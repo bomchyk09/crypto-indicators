@@ -181,5 +181,23 @@ console.log("11. Перевірка умов у коді (alerts.js)");
   ok(o3.alerts.some(a => a.kind === "дані" && a.asset === "ZIL"), "попередження даних потрапляє в сповіщення");
 }
 
+console.log("12. Еталонні значення індикаторів (незалежний розрахунок tests/make_reference.py)");
+{
+  // Рушій має давати ті самі числа, що класичні формули (Python/pandas), на 400 фіксованих свічках.
+  // Розбіжність = зміна формули або регресія; еталон перегенеровувати лише свідомо.
+  const IND = require("../src/engine.js");
+  const F = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "reference.json"), "utf8"));
+  const R = IND.all(F.candles);
+  const close = (a, e) => (e === null ? !Number.isFinite(a) : Math.abs(a - e) <= 1e-6 * Math.max(1, Math.abs(e)));
+  for (const [k, vals] of Object.entries(F.series)) {
+    const badIdx = F.idx.filter((i, j) => !close(R[k] && R[k][i], vals[j]));
+    ok(badIdx.length === 0, `${k}`, badIdx.map(i => `[${i}] очікувано ${vals[F.idx.indexOf(i)]}, отримано ${R[k] && R[k][i]}`).join("; "));
+  }
+  for (const g of ["pivot", "fib"]) {
+    const bad = Object.entries(F.scalars[g]).filter(([k, e]) => !close(R[g][k], e));
+    ok(bad.length === 0, `${g}`, JSON.stringify(bad));
+  }
+}
+
 console.log(`\nРезультат: ${pass} пройшло, ${fail} не пройшло`);
 process.exit(fail ? 1 : 0);

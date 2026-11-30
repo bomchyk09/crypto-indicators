@@ -36,6 +36,8 @@ jobs:
       - name: Install matplotlib
         run: pip install --quiet matplotlib==3.9.2
 
+      - name: Tests gate (зламаний код не публікує результатів)
+        run: node tests/run.js
       - name: Update coin list (only on manual run with add/remove)
         if: ${{ github.event_name == 'workflow_dispatch' && (inputs.add != '' || inputs.remove != '') }}
         env:
