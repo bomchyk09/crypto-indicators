@@ -1,0 +1,127 @@
+{
+ "generated_utc": "2026-11-30T11:56:52.151Z",
+ "pending_7d": 69,
+ "note": "Живі сигнали бота. Влучання — частка випадків, коли ціна пішла в очікуваний бік; поруч — те саме для звичайного дня цієї монети (365 д). Перевага — п.п. Висновок — від 30 випадків.",
+ "rows": [
+  {
+   "signal": "cmf: відплив",
+   "d1": {
+    "n": 6,
+    "hit": 16.7,
+    "base_hit": 52.2,
+    "edge": -1.07,
+    "enough": false
+   }
+  },
+  {
+   "signal": "УСІ ВЕДМЕЖІ",
+   "d1": {
+    "n": 24,
+    "hit": 29.2,
+    "base_hit": 53.3,
+    "edge": -0.73,
+    "enough": false
+   }
+  },
+  {
+   "signal": "rsi_zone: перепроданість",
+   "d1": {
+    "n": 5,
+    "hit": 80,
+    "base_hit": 45.6,
+    "edge": 1.6,
+    "enough": false
+   }
+  },
+  {
+   "signal": "УСІ БИЧАЧІ",
+   "d1": {
+    "n": 29,
+    "hit": 44.8,
+    "base_hit": 45.8,
+    "edge": -0.37,
+    "enough": false
+   }
+  },
+  {
+   "signal": "tsmom: −3",
+   "d1": {
+    "n": 8,
+    "hit": 37.5,
+    "base_hit": 53.3,
+    "edge": -0.17,
+    "enough": false
+   }
+  },
+  {
+   "signal": "macd_hist: +",
+   "d1": {
+    "n": 19,
+    "hit": 31.6,
+    "base_hit": 45.7,
+    "edge": -0.96,
+    "enough": false
+   }
+  },
+  {
+   "signal": "composite: ведмежий",
+   "d1": {
+    "n": 4,
+    "hit": 50,
+    "base_hit": 54.4,
+    "edge": -0.24,
+    "enough": false
+   }
+  },
+  {
+   "signal": "price_vs_sma200: нижче",
+   "d1": {
+    "n": 2,
+    "hit": 0,
+    "base_hit": 54,
+    "edge": -1.73,
+    "enough": false
+   }
+  },
+  {
+   "signal": "price_vs_sma200: вище",
+   "d1": {
+    "n": 2,
+    "hit": 100,
+    "base_hit": 46,
+    "edge": 3.56,
+    "enough": false
+   }
+  },
+  {
+   "signal": "sma50_vs_sma200: хрест смерті",
+   "d1": {
+    "n": 3,
+    "hit": 0,
+    "base_hit": 55.4,
+    "edge": -1.92,
+    "enough": false
+   }
+  },
+  {
+   "signal": "cmf: приплив",
+   "d1": {
+    "n": 3,
+    "hit": 33.3,
+    "base_hit": 46.3,
+    "edge": -2.51,
+    "enough": false
+   }
+  },
+  {
+   "signal": "macd_hist: −",
+   "d1": {
+    "n": 1,
+    "hit": 100,
+    "base_hit": 48.8,
+    "edge": 0.46,
+    "enough": false
+   }
+  }
+ ]
+}
