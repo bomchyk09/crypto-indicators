@@ -12,7 +12,12 @@ on:
     types: [completed]
   schedule:
     - cron: "29 */2 * * *"         # UTC
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Перевірка сповіщення: відкрити й одразу закрити тестовий issue"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -48,6 +53,11 @@ jobs:
             success) bash src/watchdog.sh close "Збій: $WF" "Відновлено: успішний запуск $URL" ;;
             *) echo "Статус $CONCLUSION — без дій" ;;
           esac
+      - name: Test notification
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+        run: |
+          bash src/watchdog.sh open "Перевірка сторожа" "Тестове сповіщення: так виглядатиме повідомлення про збій бота. Закривається автоматично."
+          bash src/watchdog.sh close "Перевірка сторожа" "Тест пройдено: issue створено і закрито."
       - name: Data freshness → issue
         if: ${{ github.event_name != 'workflow_run' }}
         run: bash src/watchdog.sh freshness
