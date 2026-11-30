@@ -10,8 +10,8 @@ LABEL="збій бота"
 MAX_RESULTS_H=${MAX_RESULTS_H:-12}
 MAX_SETUPS_H=${MAX_SETUPS_H:-4}
 
-# Без --search: пошуковий індекс GitHub бачить новий issue із затримкою (дублі й незакриті issue).
-find_issue() { T="$1" gh issue list --state open --label "$LABEL" --limit 100 --json number,title --jq '.[] | select(.title == env.T) | .number' | head -1; }
+# REST-список, не пошук: пошуковий індекс GitHub бачить новий issue із затримкою (дублі й незакриті issue).
+find_issue() { T="$1" gh api -X GET "repos/$GH_REPO/issues" -f state=open -f labels="$LABEL" -f per_page=100 --jq '.[] | select(.title == env.T) | .number' | head -1; }
 
 open_issue() {
   local title=$1 body=$2 n
