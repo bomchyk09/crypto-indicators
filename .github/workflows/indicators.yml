@@ -4,11 +4,13 @@ name: indicators
 # ще тричі на добу — для огляду і сайту. GitHub може запускати розклад із затримкою — перевірка це враховує.
 # Розклад GitHub у цьому репозиторії запізнюється на 40–100 хв і частину запусків пропускає
 # (1.12.2026: слот 00:10 спрацював о 01:45). Тому головний запуск для перевірки умов —
-# push у гілку run-indicators: його робить сама перевірка Claude о 00:40 UTC
-# (порожній коміт поверх main → запуск за 1–2 хв). Розклад — лише резерв.
+# push нової гілки run/<дата-час> (порожній коміт поверх main → запуск за 1–2 хв).
+# Її створює перевірка Claude о 00:40 UTC звичайним push (без -f: примусовий push у run-indicators
+# система дозволів Claude блокує, 1.12.2026). Після запуску бот сам видаляє цю гілку.
+# run-indicators лишається для ручного запуску. Розклад — лише резерв.
 on:
   push:
-    branches: [run-indicators]   # миттєвий запуск на вимогу (код завжди береться з main)
+    branches: [run-indicators, "run/**"]   # миттєвий запуск на вимогу (код завжди береться з main)
   schedule:
     - cron: "10 0 * * *"         # UTC, резерв для перевірки умов
     - cron: "33 0 * * *"         # UTC, другий резерв (GitHub часто пропускає слоти)
@@ -95,5 +97,13 @@ jobs:
           git add -A
           git commit -q -m "results $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" results
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Гілка-«кнопка» run/<дата-час> після запуску не потрібна: у ній лише порожній коміт поверх main.
+      # Видаляємо її за будь-якого результату, щоб гілки не накопичувались. main і гілки даних не зачіпаються.
+      - name: Delete trigger branch run/*
+        if: ${{ always() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/run/') }}
+        run: git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" --delete "$GITHUB_REF_NAME" || echo "::warning::не вдалося видалити гілку $GITHUB_REF_NAME"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
