@@ -1,55 +1,73 @@
 {
- "generated_utc": "2026-12-01T05:56:41.308Z",
- "pending_7d": 91,
+ "generated_utc": "2026-12-02T05:54:01.514Z",
+ "pending_7d": 79,
  "note": "Живі сигнали бота. Влучання — частка випадків, коли ціна пішла в очікуваний бік; поруч — те саме для звичайного дня цієї монети (365 д). Перевага — п.п. Висновок — від 30 випадків.",
  "rows": [
   {
-   "signal": "cmf: відплив",
-   "d1": {
-    "n": 9,
-    "hit": 33.3,
-    "base_hit": 51.9,
-    "edge": -1.01,
-    "enough": false
-   }
-  },
-  {
    "signal": "УСІ ВЕДМЕЖІ",
    "d1": {
-    "n": 39,
-    "hit": 30.8,
-    "base_hit": 53.4,
-    "edge": -0.89,
+    "n": 44,
+    "hit": 36.4,
+    "base_hit": 53.5,
+    "edge": -0.71,
     "enough": true
-   }
-  },
-  {
-   "signal": "rsi_zone: перепроданість",
-   "d1": {
-    "n": 5,
-    "hit": 80,
-    "base_hit": 45.8,
-    "edge": 1.59,
+   },
+   "d7": {
+    "n": 11,
+    "hit": 27.3,
+    "base_hit": 56.4,
+    "edge": -2.43,
     "enough": false
    }
   },
   {
    "signal": "УСІ БИЧАЧІ",
    "d1": {
-    "n": 30,
-    "hit": 46.7,
-    "base_hit": 45.9,
-    "edge": -0.28,
+    "n": 36,
+    "hit": 50,
+    "base_hit": 46.3,
+    "edge": -0.2,
     "enough": true
+   },
+   "d7": {
+    "n": 7,
+    "hit": 85.7,
+    "base_hit": 41.1,
+    "edge": 3.89,
+    "enough": false
    }
   },
   {
-   "signal": "tsmom: −3",
+   "signal": "cmf: відплив",
    "d1": {
-    "n": 14,
-    "hit": 28.6,
-    "base_hit": 53.9,
-    "edge": -0.84,
+    "n": 9,
+    "hit": 33.3,
+    "base_hit": 51.7,
+    "edge": -0.99,
+    "enough": false
+   },
+   "d7": {
+    "n": 5,
+    "hit": 40,
+    "base_hit": 57.3,
+    "edge": -2.39,
+    "enough": false
+   }
+  },
+  {
+   "signal": "rsi_zone: перепроданість",
+   "d1": {
+    "n": 7,
+    "hit": 71.4,
+    "base_hit": 47.6,
+    "edge": 1.2,
+    "enough": false
+   },
+   "d7": {
+    "n": 4,
+    "hit": 100,
+    "base_hit": 41.4,
+    "edge": 6.78,
     "enough": false
    }
   },
@@ -58,18 +76,49 @@
    "d1": {
     "n": 19,
     "hit": 31.6,
-    "base_hit": 45.9,
-    "edge": -0.97,
+    "base_hit": 46,
+    "edge": -0.99,
+    "enough": false
+   },
+   "d7": {
+    "n": 3,
+    "hit": 66.7,
+    "base_hit": 40.8,
+    "edge": 0.04,
+    "enough": false
+   }
+  },
+  {
+   "signal": "tsmom: −3",
+   "d1": {
+    "n": 18,
+    "hit": 38.9,
+    "base_hit": 54.2,
+    "edge": -0.53,
+    "enough": false
+   },
+   "d7": {
+    "n": 2,
+    "hit": 0,
+    "base_hit": 59.2,
+    "edge": -3.53,
     "enough": false
    }
   },
   {
    "signal": "composite: ведмежий",
    "d1": {
-    "n": 8,
-    "hit": 37.5,
+    "n": 9,
+    "hit": 44.4,
     "base_hit": 54.2,
-    "edge": -0.78,
+    "edge": -0.6,
+    "enough": false
+   },
+   "d7": {
+    "n": 2,
+    "hit": 50,
+    "base_hit": 55.8,
+    "edge": 1.1,
     "enough": false
    }
   },
@@ -79,7 +128,14 @@
     "n": 2,
     "hit": 0,
     "base_hit": 54,
-    "edge": -1.73,
+    "edge": -1.71,
+    "enough": false
+   },
+   "d7": {
+    "n": 2,
+    "hit": 0,
+    "base_hit": 52.3,
+    "edge": -4.97,
     "enough": false
    }
   },
@@ -89,7 +145,7 @@
     "n": 2,
     "hit": 100,
     "base_hit": 46,
-    "edge": 3.55,
+    "edge": 3.54,
     "enough": false
    }
   },
@@ -98,18 +154,18 @@
    "d1": {
     "n": 4,
     "hit": 0,
-    "base_hit": 55.1,
-    "edge": -1.62,
+    "base_hit": 55,
+    "edge": -1.6,
     "enough": false
    }
   },
   {
    "signal": "cmf: приплив",
    "d1": {
-    "n": 4,
-    "hit": 50,
+    "n": 8,
+    "hit": 62.5,
     "base_hit": 46.1,
-    "edge": -1.25,
+    "edge": -0.48,
     "enough": false
    }
   },
@@ -130,6 +186,16 @@
     "hit": 100,
     "base_hit": 49,
     "edge": 1.83,
+    "enough": false
+   }
+  },
+  {
+   "signal": "ta_level: пробито опір",
+   "d1": {
+    "n": 11,
+    "hit": 45.5,
+    "base_hit": 45.6,
+    "edge": -0.32,
     "enough": false
    }
   }
