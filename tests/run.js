@@ -68,12 +68,33 @@ console.log("2. Бот індикаторів: два дні поспіль, т�
   lv.BTC.res = +(c * 0.5).toPrecision(6); lv.BTC.closed_utc = "2000-01-01";
   fs.writeFileSync(path.join(d, "data", "levels.json"), JSON.stringify(lv));
   run(d, "compute.js", { nowOffsetDays: 1 });
-  const rows = lines(d, "journal.csv").filter(r => r.includes(";ta_level;"));
+  const rows = lines(d, "journal.csv").filter(r => r.includes(";BTC;ta_level;"));
   ok(rows.length === 1 && rows[0].includes("пробито опір"), "ta_level записано один раз", rows.join(" | "));
+  const nAll = lines(d, "journal.csv").filter(r => r.includes(";ta_level;")).length;
   run(d, "compute.js", { nowOffsetDays: 1 });
-  ok(lines(d, "journal.csv").filter(r => r.includes(";ta_level;")).length === 1, "повтор на тій самій свічці не дублюється");
+  ok(lines(d, "journal.csv").filter(r => r.includes(";ta_level;")).length === nAll, "повтор на тій самій свічці не дублюється");
   const sc = J(d, "scorecard.json");
   ok(!sc.rows.some(r => r.signal === "УСІ БИЧАЧІ" && JSON.stringify(r).includes("ta_level")), "ta_level не входить у зведені «УСІ …»");
+}
+
+console.log("3а. Пробій рівня після обвалу: база — рівні до обвалу, а не перераховані протягом дня");
+{
+  const d = sandbox();
+  const X = Math.floor(Date.now() / 864e5) * 864e5, crash = { fromUtc: X, pct: -20 }; // свічка дня X — обвал −20 %
+  run(d, "compute.js", { nowOffsetDays: -1, crash });           // день X−1: база для X−2
+  run(d, "compute.js", { crash });                              // перший запуск дня X: перевірка X−1, база для X−1
+  const base = J(d, "levels.json");
+  run(d, "compute.js", { crash });                              // повторний запуск того ж дня (обвал уже в живій свічці)
+  const lv = J(d, "levels.json");
+  ok(["BTC", "ETH", "RSR"].every(s => lv[s].sup === base[s].sup && lv[s].res === base[s].res && lv[s].base === "closed"), "база не перезаписується протягом дня", JSON.stringify({ base, lv }));
+  const d2 = sandbox(); run(d2, "compute.js", { nowOffsetDays: -1 }); run(d2, "compute.js", {}); // те саме, але без обвалу в живій свічці
+  const calm = J(d2, "levels.json");
+  ok(["BTC", "ETH", "RSR"].every(s => calm[s].sup === base[s].sup && calm[s].res === base[s].res), "база не залежить від руху живої свічки (Фібоначчі, POC)", JSON.stringify({ calm, base }));
+  run(d, "compute.js", { nowOffsetDays: 1, crash });            // наступний день: закрилась свічка обвалу X
+  const L = J(d, "latest.json"), cd = new Date(X).toISOString().slice(0, 10);
+  const br = L.signals.filter(s => s.type === "ta_level" && s.candle_utc === cd && s.to === "пробито підтримку").map(s => s.asset);
+  ok(br.length === 3, "закриття обвалу нижче підтримки до обвалу — 3 з 3 монет", JSON.stringify(L.signals.filter(s => s.type === "ta_level")));
+  ok(br.length > 0 && br.every(s => L.signals.find(x => x.asset === s && x.type === "ta_level").from === `підтримка ${base[s].sup}`), "пробій рахується від рівня, збереженого до обвалу");
 }
 
 console.log("4. Погані дані → сигнали не рахуються, стан не змінюється");

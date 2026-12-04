@@ -203,8 +203,18 @@ const ICHI_RULE = 25; // версія правила хмари Ішимоку �
             journal.push([out.generated_utc, a.symbol, "ta_level", br.from, br.to, s.close, cd, srcName].join(";"));
           }
         }
-        // рівні цього запуску — база для порівняння з наступною закритою свічкою
-        nextLv[a.symbol] = { closed_utc: cd, sup: T.supports?.[0]?.price ?? null, res: T.resistances?.[0]?.price ?? null, saved_utc: out.generated_utc, source: srcName };
+        // База для порівняння з наступною закритою свічкою фіксується ОДИН раз — на першому перевіреному запуску
+        // після закриття дня cd — і рахується від закритої свічки (iClosed), а не від живої. Запуски всередині дня
+        // її не перезаписують: інакше до закриття рівні «з'їжджають» слідом за ціною (обвал 03.12.2026: база,
+        // збережена о 19:57 після падіння, дала 3 пробої замість 16 за знімком до обвалу — ERR-20261204).
+        if (pl && pl.closed_utc === cd && pl.base === "closed" && pl.source === srcName) nextLv[a.symbol] = pl;
+        else {
+          // Жива свічка → пласка заглушка (o=h=l=c = закриття cd, обсяг 0): Фібоначчі 90 д і POC теж беруть
+          // вікно до кінця даних, тож без заглушки рух поточного дня потрапив би в базу.
+          const cC = d.c[iClosed], d0 = { ...d, o: [...d.o.slice(0, N), cC], h: [...d.h.slice(0, N), cC], l: [...d.l.slice(0, N), cC], c: [...d.c.slice(0, N), cC], v: [...d.v.slice(0, N), 0] };
+          const TC = analyze(a.symbol, IND.all(d0), d0, iClosed, BT);
+          nextLv[a.symbol] = { closed_utc: cd, sup: TC.supports?.[0]?.price ?? null, res: TC.resistances?.[0]?.price ?? null, saved_utc: out.generated_utc, source: srcName, base: "closed" };
+        }
         }
       }
       const S = 150, s0 = d.c.length - S, sl = x => x.slice(s0).map(v => (isFinite(v) ? +(+v).toPrecision(8) : null));

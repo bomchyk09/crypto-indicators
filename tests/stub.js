@@ -7,6 +7,7 @@
 //   stale           — {TICKER: N} — останні N днів не віддавати (зупинка торгів)
 //   zeroVol         — тикери з нульовим обсягом за останні 5 днів
 //   coinbaseLag     — тикери, для яких Coinbase не має вчорашньої свічки (звірка має перейти на Kraken)
+//   crash           — {fromUtc: мс, pct: −20} — усі свічки з t ≥ fromUtc зсунуті на pct % на всіх біржах (обвал)
 const fs = require("fs");
 const SC = process.env.STUB_SCENARIO ? JSON.parse(fs.readFileSync(process.env.STUB_SCENARIO, "utf8")) : {};
 const DAY = 864e5, HOUR = 3600e3;
@@ -29,7 +30,8 @@ function candleAt(sym, tStart, stepMs) {
   const base = (BASE[sym] || 10) * (1 + 0.25 * Math.sin(k / 37) + 0.08 * Math.sin(k / 9));
   const o = base * (1 + (rnd() - 0.5) * 0.02), c = base * (1 + (rnd() - 0.5) * 0.02);
   const h = Math.max(o, c) * (1 + rnd() * 0.01), l = Math.min(o, c) * (1 - rnd() * 0.01);
-  return { t: tStart, o, h, l, c, v: 1000 + rnd() * 500 };
+  const m = SC.crash && tStart >= SC.crash.fromUtc ? 1 + SC.crash.pct / 100 : 1;
+  return { t: tStart, o: o * m, h: h * m, l: l * m, c: c * m, v: 1000 + rnd() * 500 };
 }
 function series(sym, stepMs, n, { shift = 0, gapDays = 0, staleDays = 0, zero = false } = {}) {
   const now = Date.now(), cur = Math.floor(now / stepMs) * stepMs - staleDays * DAY;
