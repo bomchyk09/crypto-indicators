@@ -32,15 +32,20 @@ function build(d, cfg, nowMs) {
   for (const e of L.errors || []) add({ kind: "дані", level: "помилка", asset: who(e), text: msg(e) });
   for (const w of L.warnings || []) add({ kind: "дані", level: "попередження", asset: who(w), text: msg(w) });
 
-  // Дата останньої закритої денної свічки — за BTC (або першою монетою з даними)
-  let closedDate = null;
-  for (const s of Object.values(d.series)) { if (s && s.t && s.t.length >= 2) { closedDate = new Date(s.t[s.t.length - 2]).toISOString().slice(0, 10); break; } }
+  // Дата останньої закритої денної свічки — найновіша серед усіх монет (до 05.12.2026 бралась лише перша монета,
+  // BTC: якби її дані відстали на день, сигнали нової свічки всіх монет мовчки пропали б). Монети з іншою датою — у not_checked.
+  const cdOf = {};
+  for (const [sym, s] of Object.entries(d.series)) if (s && s.t && s.t.length >= 2) cdOf[sym] = new Date(s.t[s.t.length - 2]).toISOString().slice(0, 10);
+  const closedDate = Object.values(cdOf).sort().pop() || null;
+  const lag = Object.entries(cdOf).filter(([, x]) => x !== closedDate).map(([sym, x]) => `${sym} (${x})`);
+  if (lag.length) notChecked.push(`сигнали журналу за ${closedDate}: дані відстають — ${lag.join(", ")}`);
 
   // 1. Сигнали індикаторів із журналу бота за останню закриту свічку
   const want = cfg.journal_signals;
   const jRows = closedDate ? d.journal.filter(r => r.candle_utc === closedDate) : [];
   for (const r of jRows) {
     if (!want[r.type] || !want[r.type].includes(r.to)) continue;
+    if ((r.source || "").includes("вручну")) continue; // дописані / виправлені вручну заднім числом — уже повідомлені (26c)
     add({ kind: "сигнал", asset: r.asset, type: r.type, from: r.from, to: r.to, close: +r.close, candle_utc: r.candle_utc, run_utc: r.run_utc, source: r.source || null });
   }
   if (!closedDate) notChecked.push("сигнали журналу: немає свічок для визначення закритої дати");

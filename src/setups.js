@@ -6,6 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const IND = require("./engine.js");
 const S = require("../docs/js/strategy.js");
+const { setupEvents } = require("./setup_events.js");
 const ROOT = path.join(__dirname, "..");
 const DATA = path.join(ROOT, "data"); fs.mkdirSync(DATA, { recursive: true });
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
@@ -77,7 +78,8 @@ async function fng() {
         const cur = S.current(x, R[tf], htf, res, N - 1);
         const o = res.open;
         const key = `${sym}|${tf}`;
-        state[key] = o ? { side: o.side, tIn: o.tIn, src } : { src };
+        // last — час останньої обробленої закритої свічки: події рахуються від нього (setup_events.js)
+        state[key] = o ? { side: o.side, tIn: o.tIn, src, last: x.t[N - 1] } : { src, last: x.t[N - 1] };
         const bt = edge.coins?.[sym]?.[tf];
         const info = {
           source: src, state: cur.kind, title: cur.title, price: r(x.c[N]), composite: R[tf].comp[N - 1], htf_composite: htf ? htf[N - 1] : null,
@@ -87,18 +89,16 @@ async function fng() {
         out.coins[sym][tf] = info;
         if (o) out.open.push({ asset: sym, tf, ...info });
         const p0 = prev ? prev[key] : null;
-        const p = p0 && p0.tIn ? p0 : null;           // попередня ВІДКРИТА позиція (null — не було)
         const srcChanged = !!(p0 && p0.src && p0.src !== src);
         if (srcChanged) out.warnings.push(`${sym} ${tf}: біржа змінилась ${p0.src} → ${src} — входи/виходи в цьому запуску не записано (позиції перераховано на новій біржі)`);
-        if (prev && !srcChanged) {
-          if (o && (!p || p.tIn !== o.tIn)) {
-            const ev = { kind: "вхід", asset: sym, tf, side: info.side, entry: info.entry, stop: info.stop, t1: info.t1, t2: info.t2, candle_utc: iso(o.tIn) };
-            out.events.push(ev); journal.push([out.generated_utc, sym, tf, "вхід", info.side, ev.entry, ev.stop, ev.t1, ev.t2, "", ev.candle_utc].join(";"));
-          }
-          if (p && (!o || p.tIn !== o.tIn)) {
-            const t = res.trades.find(z => z.tIn === p.tIn);
-            const ev = { kind: "вихід", asset: sym, tf, side: p.side > 0 ? "лонг" : "шорт", exit: t ? r(t.pOut) : null, why: t ? t.why : "невідомо (історія зсунулась)", r: t ? t.r : null, candle_utc: t ? iso(t.tOut) : null };
-            out.events.push(ev); journal.push([out.generated_utc, sym, tf, "вихід", ev.side, "", "", "", "", ev.r ?? "", ev.candle_utc ?? ""].join(";"));
+        if (prev && !srcChanged) for (const e of (p0 ? setupEvents(p0, res) : [])) { // нова монета / ТФ — лише базовий стан, без подій
+          const side = e.side > 0 ? "лонг" : "шорт";
+          if (e.kind === "вхід") {
+            const ev = { kind: "вхід", asset: sym, tf, side, entry: r(e.entry), stop: r(e.stop), t1: r(e.t1), t2: r(e.t2), candle_utc: iso(e.tIn) };
+            out.events.push(ev); journal.push([out.generated_utc, sym, tf, "вхід", side, ev.entry, ev.stop, ev.t1, ev.t2, "", ev.candle_utc].join(";"));
+          } else {
+            const ev = { kind: "вихід", asset: sym, tf, side, exit: e.exit != null ? r(e.exit) : null, why: e.why, r: e.r, candle_utc: e.tOut != null ? iso(e.tOut) : null };
+            out.events.push(ev); journal.push([out.generated_utc, sym, tf, "вихід", side, "", "", "", "", ev.r ?? "", ev.candle_utc ?? ""].join(";"));
           }
         }
       }

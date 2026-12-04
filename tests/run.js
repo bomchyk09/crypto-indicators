@@ -97,6 +97,16 @@ console.log("3а. Пробій рівня після обвалу: база — 
   ok(br.length > 0 && br.every(s => L.signals.find(x => x.asset === s && x.type === "ta_level").from === `підтримка ${base[s].sup}`), "пробій рахується від рівня, збереженого до обвалу");
 }
 
+console.log("3б. Пропущені дні → попередження");
+{
+  const d = sandbox(["BTC"]);
+  run(d, "compute.js", { nowOffsetDays: -3 });
+  run(d, "compute.js", {});
+  ok(J(d, "latest.json").warnings.some(w => w.includes("пропущено свічки")), "між запусками 3 дні → попередження про пропущені свічки", JSON.stringify(J(d, "latest.json").warnings));
+  run(d, "compute.js", { nowOffsetDays: 1 });
+  ok(!J(d, "latest.json").warnings.some(w => w.includes("пропущено свічки")), "наступний день без пропуску → попередження немає");
+}
+
 console.log("4. Погані дані → сигнали не рахуються, стан не змінюється");
 {
   const d = sandbox();
@@ -200,6 +210,35 @@ console.log("11. Перевірка умов у коді (alerts.js)");
   ok(o2.not_checked.some(x => x.startsWith("сетапи")) && o2.not_checked.some(x => x.startsWith("BTC: ціна 24 год")), "немає даних → «не перевірено», а не тиша");
   const o3 = A.build(base({ latest: { ...base().latest, warnings: ["ZIL: звірка: розбіжність"] } }), cfg, now);
   ok(o3.alerts.some(a => a.kind === "дані" && a.asset === "ZIL"), "попередження даних потрапляє в сповіщення");
+  // 05.12.2026: дата закритої свічки — найновіша серед монет, а не лише BTC (перша в списку)
+  const stale = ser(40); stale.t = stale.t.map(t => t - DAY); // BTC відстає на день
+  const o4 = A.build(base({ series: { BTC: stale, SOL: ser(40), RSR: ser(40) },
+    journal: A.parseCsv("run_utc;asset;type;from;to;close;candle_utc;source\n2026-11-30T00:10:00Z;SOL;composite;нейтральний;бичачий;100;2026-11-29;b") }), cfg, now);
+  ok(o4.closed_candle_utc === "2026-11-29" && o4.alerts.some(a => a.kind === "сигнал" && a.asset === "SOL"), "BTC відстає на день → дата за іншими монетами, сигнал SOL не губиться", JSON.stringify(o4.closed_candle_utc));
+  ok(o4.not_checked.some(x => x.includes("BTC (2026-11-28)")), "монета, що відстає, — у not_checked");
+  const o5 = A.build(base({ journal: A.parseCsv("run_utc;asset;type;from;to;close;candle_utc;source\n2026-11-30T22:00:00Z;SOL;ta_level;підтримка 99;пробито підтримку;98;2026-11-29;Binance (дописано вручну 30.11)") }), cfg, now);
+  ok(!o5.alerts.some(a => a.kind === "сигнал"), "рядок журналу, дописаний вручну заднім числом, не стає новим сповіщенням");
+}
+
+console.log("11а. Події сетапів між запусками (setup_events.js)");
+{
+  const { setupEvents } = require("../src/setup_events.js");
+  const H = 36e5, L = 100 * H;
+  const tr = (tIn, tOut, side = 1) => ({ side, tIn, tOut, pIn: 10, stop0: 9, t1: 11, t2: 13, pOut: 11, why: "ціль 1", r: 0.5 });
+  const e1 = setupEvents({ src: "Binance", last: L }, { trades: [tr(L + H, L + 2 * H)], open: null });
+  ok(e1.length === 2 && e1[0].kind === "вхід" && e1[1].kind === "вихід", "угода відкрилась і закрилась між запусками → вхід і вихід записано", JSON.stringify(e1));
+  const e2 = setupEvents({ src: "Binance", last: L, side: 1, tIn: L - 5 * H }, { trades: [tr(L - 5 * H, L + H)], open: null });
+  ok(e2.length === 1 && e2[0].kind === "вихід" && e2[0].r === 0.5, "відкрита раніше позиція закрилась → лише вихід з результатом");
+  const e3 = setupEvents({ src: "Binance", last: L }, { trades: [tr(L - 9 * H, L + H)], open: null });
+  ok(e3.length === 0, "вихід угоди, якої не було в минулому запуску (зсув історії), — не пишеться");
+  const e4 = setupEvents({ src: "Binance", last: L, side: -1, tIn: L - 3 * H }, { trades: [], open: null });
+  ok(e4.length === 1 && e4[0].why.startsWith("невідомо"), "позиція зникла без угоди → вихід «невідомо»");
+  const e5 = setupEvents({ src: "Binance", last: L, side: 1, tIn: L - 3 * H }, { trades: [tr(L - 20 * H, L - 10 * H)], open: { side: 1, tIn: L - 3 * H, pIn: 10, stop0: 9, t1: 11, t2: 13 } });
+  ok(e5.length === 0, "без змін → подій немає (повтори не дублюються)");
+  const e6 = setupEvents({ src: "Binance", last: L }, { trades: [tr(L + H, L + 2 * H)], open: { side: -1, tIn: L + 3 * H, pIn: 10, stop0: 11, t1: 9, t2: 7 } });
+  ok(e6.map(e => e.kind).join(",") === "вхід,вихід,вхід", "закрита угода і нова відкрита між запусками — у хронологічному порядку");
+  const e7 = setupEvents({ src: "Binance" }, { trades: [tr(L + H, L + 2 * H)], open: null });
+  ok(e7.length === 0, "старий стан без last — поведінка як раніше (без подій для вже закритої угоди)");
 }
 
 console.log("12. Еталонні значення індикаторів (незалежний розрахунок tests/make_reference.py)");

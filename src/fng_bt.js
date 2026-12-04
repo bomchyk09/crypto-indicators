@@ -57,8 +57,8 @@ function summ(ex, hits, base) { // ex — надлишки у п.п.; hits — 1
           for (const g of grp) put(`zone:${zoneOf(v)}:${g}`, p, h, ex, hit, b.up);
           const pv = F.get(d.t[i - 1]);
           if (pv != null && i - last >= 5) {
-            if (v <= 20 && pv > 20) { for (const g of grp) put(`fear_in:${g}`, p, h, ex, hit, b.up); if (h === 7) last = i; }
-            if (v >= 80 && pv < 80) { for (const g of grp) put(`greed_in:${g}`, p, h, ex, hit, b.up); if (h === 7) last = i; }
+            if (v <= 20 && pv > 20) { for (const g of grp) put(`fear_in:${g}`, p, h, ex, hit, b.up); last = i; }
+            if (v >= 80 && pv < 80) { for (const g of grp) put(`greed_in:${g}`, p, h, ex, hit, b.up); last = i; }
           }
         }
       }

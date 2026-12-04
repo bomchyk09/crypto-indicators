@@ -193,6 +193,10 @@ const ICHI_RULE = 25; // версія правила хмари Ішимоку �
         const pl = prevLv[a.symbol];
         if (!quality.ok) { if (pl) nextLv[a.symbol] = pl; } // рівні — лише з перевірених даних; інакше лишаємо попередні
         else {
+        // Пропущені дні: між попередньою обробленою свічкою і цією > 1 дня → переходи станів і пробої проміжних
+        // свічок злипаються з цією (рахуються лише проти стану до пропуску). Не мовчати — попередження.
+        if (pl && pl.closed_utc && (Date.parse(cd) - Date.parse(pl.closed_utc)) / 864e5 > 1)
+          out.warnings.push(`${a.symbol}: пропущено свічки між ${pl.closed_utc} і ${cd} — сигнали проміжних днів не перевірено окремо (порівняння з ${pl.closed_utc})`);
         if (emit && pl && pl.closed_utc < cd) {
           let br = null;
           if (pl.res != null && c > pl.res) br = { from: `опір ${pl.res}`, to: "пробито опір", next: T.resistances?.[0]?.price ?? null };
