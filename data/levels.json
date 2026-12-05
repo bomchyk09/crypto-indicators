@@ -1,0 +1,194 @@
+{
+ "BTC": {
+  "closed_utc": "2026-12-04",
+  "sup": 42000,
+  "res": 52091.7,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "ETH": {
+  "closed_utc": "2026-12-04",
+  "sup": 1300,
+  "res": 1538,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "SOL": {
+  "closed_utc": "2026-12-04",
+  "sup": 52,
+  "res": 65.355,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "BNB": {
+  "closed_utc": "2026-12-04",
+  "sup": 398.65,
+  "res": 504.493,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "AVAX": {
+  "closed_utc": "2026-12-04",
+  "sup": 5,
+  "res": 6.015,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "ATOM": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.875,
+  "res": 1.093,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "NEAR": {
+  "closed_utc": "2026-12-04",
+  "sup": 2.85634,
+  "res": 3.18543,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "ADA": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.1104,
+  "res": 0.1333,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "ALGO": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.1031,
+  "res": 0.11035,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "TRX": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.2615,
+  "res": 0.280433,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "JUP": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.1786,
+  "res": 0.201,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "EGLD": {
+  "closed_utc": "2026-12-04",
+  "sup": 1.59,
+  "res": 2.04467,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "INJ": {
+  "closed_utc": "2026-12-04",
+  "sup": 4.769,
+  "res": 5.151,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "DOT": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.463,
+  "res": 0.616,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "VET": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.003402,
+  "res": 0.00432167,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "PUMP": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.002185,
+  "res": 0.002285,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "APT": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.2872,
+  "res": 0.3355,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "HBAR": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.03958,
+  "res": 0.04831,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "ONDO": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.2042,
+  "res": 0.254,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "SUI": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.498,
+  "res": 0.5882,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "FIL": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.3597,
+  "res": 0.4856,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "RSR": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.000933,
+  "res": 0.001114,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "ZIL": {
+  "closed_utc": "2026-12-04",
+  "sup": 0.000606,
+  "res": 0.000744,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ },
+ "LINK": {
+  "closed_utc": "2026-12-04",
+  "sup": 6.926,
+  "res": 8.02,
+  "saved_utc": "2026-12-05T00:41:14.962Z",
+  "source": "Binance",
+  "base": "closed"
+ }
+}
