@@ -299,6 +299,7 @@ const ICHI_RULE = 25; // версія правила хмари Ішимоку �
   fs.writeFileSync(path.join(DATA, "ta_report.md"), md);
   out.scorecard = { pending_7d: pending, summary: sc.rows.filter(r => r.signal.startsWith("УСІ")) };
   fs.writeFileSync(path.join(DATA, "latest.json"), JSON.stringify(out, null, 1));
+  require("./runlog.js").appendRun(DATA, "indicators", { runUtc: out.generated_utc, coinsOk: Object.keys(out.assets).length, coinsErr: out.errors.length, events: out.signals.length });
   console.log(`assets ok: ${Object.keys(out.assets).join(",")}; signals: ${out.signals.length}; errors: ${out.errors.length}`);
   if (out.errors.length) console.log(out.errors.join("\n"));
   if (!Object.keys(out.assets).length) process.exit(1);

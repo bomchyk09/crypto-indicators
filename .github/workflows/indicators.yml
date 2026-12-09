@@ -66,7 +66,7 @@ jobs:
         run: |
           mkdir -p data charts
           # Гілка results є, але не завантажилась / без журналу → запуск зупиняється й нічого не публікує
-          bash src/guard.sh restore results data/state.json:data/state.json data/journal.csv:data/journal.csv "?data/levels.json:data/levels.json" "?data/deriv_history.json:data/deriv_history.json"
+          bash src/guard.sh restore results data/state.json:data/state.json data/journal.csv:data/journal.csv "?data/levels.json:data/levels.json" "?data/deriv_history.json:data/deriv_history.json" "?data/runs.csv:data/runs.csv"
           if git fetch --depth=1 origin backtest:refs/remotes/origin/backtest 2>/dev/null; then
             git show origin/backtest:report.json > data/bt.json || rm -f data/bt.json
           fi

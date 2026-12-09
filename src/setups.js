@@ -7,6 +7,7 @@ const path = require("path");
 const IND = require("./engine.js");
 const S = require("../docs/js/strategy.js");
 const { setupEvents } = require("./setup_events.js");
+const { appendRun, mergeFng } = require("./runlog.js");
 const ROOT = path.join(__dirname, "..");
 const DATA = path.join(ROOT, "data"); fs.mkdirSync(DATA, { recursive: true });
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
@@ -46,8 +47,10 @@ async function coinData(sym) {
 }
 async function fng() {
   try {
-    const j = await (await fetch("https://api.alternative.me/fng/?limit=8")).json();
+    // 60 днів — щоб історія в data/fng_history.csv заповнилась одразу й догнала пропущені дні
+    const j = await (await fetch("https://api.alternative.me/fng/?limit=60")).json();
     const d = j.data.map(x => ({ value: +x.value, label: x.value_classification, date: new Date(+x.timestamp * 1000).toISOString().slice(0, 10) }));
+    try { mergeFng(DATA, d); } catch {}
     return { now: d[0], week_ago: d[7] || null, source: "alternative.me" };
   } catch (e) { return { error: e.message }; }
 }
@@ -123,6 +126,7 @@ async function fng() {
   md += `\nПомилки: ${out.errors.length ? out.errors.join("; ") : "немає"}.\n`;
   if (out.warnings.length) md += `\nПопередження: ${out.warnings.join("; ")}.\n`;
   fs.writeFileSync(path.join(DATA, "setups.md"), md);
+  appendRun(DATA, "setups", { runUtc: out.generated_utc, coinsOk: Object.keys(out.coins).length, coinsErr: out.errors.length, events: out.events.length });
   console.log(`events ${out.events.length}, open ${out.open.length}, errors ${out.errors.length}`);
   if (!Object.keys(out.coins).length) process.exit(1);
 })();

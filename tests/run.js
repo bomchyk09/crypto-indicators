@@ -275,5 +275,19 @@ console.log("13. Зміна правила хмари Ішимоку (26 → 25)
   ok(ichiRows() === before + 1, "стан за новим правилом → звичайний перехід записується");
 }
 
+console.log("14. Журнал запусків і історія індексу страху (без GitHub API і alternative.me для Claude)");
+{
+  const d = sandbox(["BTC"]);
+  run(d, "setups.js", { nowOffsetDays: -1 }); run(d, "setups.js", {}); run(d, "compute.js", {});
+  const R = lines(d, "runs.csv");
+  ok(R[0] === "run_utc;workflow;event;run_id;coins_ok;coins_err;events", "заголовок runs.csv");
+  ok(R.filter(x => x.split(";")[1] === "setups").length === 2 && R.filter(x => x.split(";")[1] === "indicators").length === 1, "кожен запуск — рядок (2 setups, 1 indicators)", R.join(" | "));
+  ok(R.slice(1).every(x => x.split(";")[4] === "1"), "coins_ok = 1");
+  const F = lines(d, "fng_history.csv");
+  const dates = F.slice(1).map(x => x.split(";")[0]);
+  ok(F[0] === "date;value;label" && new Set(dates).size === dates.length && dates.length >= 8, "історія індексу без дублів дат", F.length);
+  ok(dates.join() === [...dates].sort().join(), "дати за зростанням");
+}
+
 console.log(`\nРезультат: ${pass} пройшло, ${fail} не пройшло`);
 process.exit(fail ? 1 : 0);

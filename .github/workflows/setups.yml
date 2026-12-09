@@ -25,7 +25,7 @@ jobs:
       - name: Restore state, journal and backtest stats (guarded)
         run: |
           mkdir -p data
-          bash src/guard.sh restore setups data/setups_state.json:data/setups_state.json data/setups_journal.csv:data/setups_journal.csv
+          bash src/guard.sh restore setups data/setups_state.json:data/setups_state.json data/setups_journal.csv:data/setups_journal.csv "?data/runs.csv:data/runs.csv" "?data/fng_history.csv:data/fng_history.csv"
           if git fetch --depth=1 origin +backtest:refs/remotes/origin/backtest 2>/dev/null; then
             git show origin/backtest:strategy.json > data/strategy_bt.json || rm -f data/strategy_bt.json
           fi
@@ -39,6 +39,7 @@ jobs:
           cd "$RUNNER_TEMP" && rm -rf out && mkdir -p out/data && cd out
           git init -q -b setups
           cp "$GITHUB_WORKSPACE"/data/setups* data/
+          cp "$GITHUB_WORKSPACE"/data/runs.csv "$GITHUB_WORKSPACE"/data/fng_history.csv data/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
