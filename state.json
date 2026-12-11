@@ -64,7 +64,7 @@
   "donchian": "в каналі",
   "bb_squeeze": "ні",
   "ttm_squeeze": "ні",
-  "cmf": "відплив",
+  "cmf": "нейтрально",
   "tsmom": "−3",
   "composite": "ведмежий",
   "ichimoku": "під хмарою",
@@ -119,8 +119,8 @@
   "bb_squeeze": "стиснення",
   "ttm_squeeze": "так",
   "cmf": "приплив",
-  "tsmom": "змішаний",
-  "composite": "нейтральний",
+  "tsmom": "−3",
+  "composite": "ведмежий",
   "ichimoku": "під хмарою",
   "_src": "Binance",
   "_ichi": 25
@@ -135,7 +135,7 @@
   "adx_regime": "тренд",
   "donchian": "в каналі",
   "bb_squeeze": "ні",
-  "ttm_squeeze": "так",
+  "ttm_squeeze": "ні",
   "cmf": "приплив",
   "tsmom": "−3",
   "composite": "нейтральний",
@@ -146,7 +146,7 @@
  "ALGO": {
   "rsi_zone": "норма",
   "macd_hist": "+",
-  "price_vs_sma200": "нижче",
+  "price_vs_sma200": "вище",
   "sma50_vs_sma200": "хрест смерті",
   "mayer_zone": "0,8–2,4",
   "supertrend": "лонг",
@@ -156,7 +156,7 @@
   "ttm_squeeze": "ні",
   "cmf": "приплив",
   "tsmom": "+3",
-  "composite": "нейтральний",
+  "composite": "бичачий",
   "ichimoku": "у хмарі",
   "_src": "Binance",
   "_ichi": 25
@@ -198,7 +198,7 @@
   "_ichi": 25
  },
  "EGLD": {
-  "rsi_zone": "норма",
+  "rsi_zone": "перепроданість",
   "macd_hist": "+",
   "price_vs_sma200": "нижче",
   "sma50_vs_sma200": "хрест смерті",
@@ -235,7 +235,7 @@
  },
  "DOT": {
   "rsi_zone": "перепроданість",
-  "macd_hist": "−",
+  "macd_hist": "+",
   "price_vs_sma200": "нижче",
   "sma50_vs_sma200": "хрест смерті",
   "mayer_zone": "< 0,8",
@@ -253,7 +253,7 @@
  },
  "VET": {
   "rsi_zone": "норма",
-  "macd_hist": "−",
+  "macd_hist": "+",
   "price_vs_sma200": "нижче",
   "sma50_vs_sma200": "хрест смерті",
   "mayer_zone": "< 0,8",
@@ -261,7 +261,7 @@
   "adx_regime": "тренд",
   "donchian": "в каналі",
   "bb_squeeze": "ні",
-  "ttm_squeeze": "так",
+  "ttm_squeeze": "ні",
   "cmf": "нейтрально",
   "tsmom": "−3",
   "composite": "ведмежий",
@@ -274,7 +274,7 @@
   "macd_hist": "+",
   "price_vs_sma200": "нижче",
   "sma50_vs_sma200": "золотий хрест",
-  "mayer_zone": "0,8–2,4",
+  "mayer_zone": "< 0,8",
   "supertrend": "шорт",
   "adx_regime": "тренд",
   "donchian": "в каналі",
@@ -414,7 +414,7 @@
   "_ichi": 25
  },
  "LINK": {
-  "rsi_zone": "норма",
+  "rsi_zone": "перепроданість",
   "macd_hist": "−",
   "price_vs_sma200": "нижче",
   "sma50_vs_sma200": "хрест смерті",
