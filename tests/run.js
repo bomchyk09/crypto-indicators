@@ -7,6 +7,7 @@ const { execFileSync, spawnSync } = require("child_process");
 const ROOT = path.join(__dirname, "..");
 const Q = require("../src/quality.js");
 const { oiChange } = require("../src/derivs.js");
+const { TEST_NOW } = require("./clock.js");
 
 let pass = 0, fail = 0;
 const ok = (cond, name, extra = "") => { if (cond) { pass++; console.log(`  ✓ ${name}`); } else { fail++; console.log(`  ✗ ${name} ${extra}`); } };
@@ -83,7 +84,7 @@ console.log("2. Бот індикаторів: два дні поспіль, т�
 console.log("3а. Пробій рівня після обвалу: база — рівні до обвалу, а не перераховані протягом дня");
 {
   const d = sandbox();
-  const X = Math.floor(Date.now() / 864e5) * 864e5, crash = { fromUtc: X, pct: -20 }; // свічка дня X — обвал −20 %
+  const X = Math.floor(TEST_NOW / 864e5) * 864e5, crash = { fromUtc: X, pct: -20 }; // свічка дня X — обвал −20 %
   run(d, "compute.js", { nowOffsetDays: -1, crash });           // день X−1: база для X−2
   run(d, "compute.js", { crash });                              // перший запуск дня X: перевірка X−1, база для X−1
   const base = J(d, "levels.json");

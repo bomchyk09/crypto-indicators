@@ -12,10 +12,14 @@ const fs = require("fs");
 const SC = process.env.STUB_SCENARIO ? JSON.parse(fs.readFileSync(process.env.STUB_SCENARIO, "utf8")) : {};
 const DAY = 864e5, HOUR = 3600e3;
 
-const RealDate = Date, OFF = (SC.nowOffsetDays || 0) * DAY;
+// «Зараз» у тестах = фіксована дата (tests/clock.js) + зсув сценарію + реальний час від старту процесу
+// (щоб мітки часу всередині одного запуску йшли вперед). Від реальної дати результат не залежить.
+const { TEST_NOW } = require("./clock.js");
+const RealDate = Date, OFF = (SC.nowOffsetDays || 0) * DAY, T0 = RealDate.now();
+const fakeNow = () => TEST_NOW + OFF + (RealDate.now() - T0);
 global.Date = class extends RealDate {
-  constructor(...a) { if (a.length) super(...a); else super(RealDate.now() + OFF); }
-  static now() { return RealDate.now() + OFF; }
+  constructor(...a) { if (a.length) super(...a); else super(fakeNow()); }
+  static now() { return fakeNow(); }
 };
 global.setTimeout = f => f(); // без пауз
 
