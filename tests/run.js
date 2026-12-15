@@ -67,9 +67,12 @@ console.log("2. Бот індикаторів: два дні поспіль, т�
   const lv = J(d, "levels.json"); const c = L.assets.BTC.closed.close;
   lv.BTC.res = +(c * 0.5).toPrecision(6); lv.BTC.closed_utc = "2000-01-01";
   fs.writeFileSync(path.join(d, "data", "levels.json"), JSON.stringify(lv));
+  // Свічки синтетичні й залежать від реальної дати: у запусках 1–2 ціна могла сама пробити рівень.
+  // Перевіряємо лише рядки, які додав запуск 3 (де пробій опору підставлено штучно).
+  const before = lines(d, "journal.csv").length;
   run(d, "compute.js", { nowOffsetDays: 1 });
-  const rows = lines(d, "journal.csv").filter(r => r.includes(";BTC;ta_level;"));
-  ok(rows.length === 1 && rows[0].includes("пробито опір"), "ta_level записано один раз", rows.join(" | "));
+  const rows = lines(d, "journal.csv").slice(before).filter(r => r.includes(";BTC;ta_level;") && r.includes("пробито опір"));
+  ok(rows.length === 1, "ta_level записано один раз", rows.join(" | "));
   const nAll = lines(d, "journal.csv").filter(r => r.includes(";ta_level;")).length;
   run(d, "compute.js", { nowOffsetDays: 1 });
   ok(lines(d, "journal.csv").filter(r => r.includes(";ta_level;")).length === nAll, "повтор на тій самій свічці не дублюється");
