@@ -41,12 +41,14 @@ function build(d, cfg, nowMs) {
   if (lag.length) notChecked.push(`сигнали журналу за ${closedDate}: дані відстають — ${lag.join(", ")}`);
 
   // 1. Сигнали індикаторів із журналу бота за останню закриту свічку
-  const want = cfg.journal_signals;
+  // journal_signals → alerts[] (окремі сповіщення); observe_signals → observed[] (лише рядок у щоденному огляді)
+  const want = cfg.journal_signals || {}, watch = cfg.observe_signals || {}, observed = [];
   const jRows = closedDate ? d.journal.filter(r => r.candle_utc === closedDate) : [];
   for (const r of jRows) {
-    if (!want[r.type] || !want[r.type].includes(r.to)) continue;
+    const isAlert = !!want[r.type]?.includes(r.to), isWatch = !!watch[r.type]?.includes(r.to);
+    if (!isAlert && !isWatch) continue;
     if ((r.source || "").includes("вручну")) continue; // дописані / виправлені вручну заднім числом — уже повідомлені (26c)
-    add({ kind: "сигнал", asset: r.asset, type: r.type, from: r.from, to: r.to, close: +r.close, candle_utc: r.candle_utc, run_utc: r.run_utc, source: r.source || null });
+    (isAlert ? alerts : observed).push({ kind: "сигнал", asset: r.asset, type: r.type, from: r.from, to: r.to, close: +r.close, candle_utc: r.candle_utc, run_utc: r.run_utc, source: r.source || null });
   }
   if (!closedDate) notChecked.push("сигнали журналу: немає свічок для визначення закритої дати");
 
@@ -112,7 +114,7 @@ function build(d, cfg, nowMs) {
   return {
     generated_utc: new Date(nowMs).toISOString(), latest_generated_utc: L.generated_utc, latest_age_h: age_h,
     closed_candle_utc: closedDate, setups_window_from: d.setups ? iso(nowMs - cfg.setups.window_minutes * 60e3) : null,
-    thresholds: cfg.groups, alerts, broad_move: broad, checked, not_checked: notChecked,
+    thresholds: cfg.groups, alerts, observed, broad_move: broad, checked, not_checked: notChecked,
     scope: "лише 24 монети бота; монети поза ботом, TOTAL і ринкові метрики перевіряє Claude",
   };
 }
@@ -120,6 +122,7 @@ function build(d, cfg, nowMs) {
 function toMd(o) {
   const out = [`# Перевірка умов (бот) — ${o.generated_utc}`, `Закрита денна свічка: ${o.closed_candle_utc}. Сповіщень: ${o.alerts.length}.`, ""];
   for (const a of o.alerts) out.push(`- ${a.kind} | ${a.asset} | ${a.type ? `${a.type}: ${a.from} → ${a.to}` : a.value_pct != null ? `${a.value_pct} % (поріг ${a.threshold_pct} %)` : a.ratio != null ? `×${a.ratio}` : a.event ? `${a.tf} ${a.event} ${a.side}` : a.direction || a.text || ""}`);
+  if (o.observed.length) out.push("", "Спостереження (лише для огляду): " + o.observed.map(a => `${a.asset} ${a.type}: ${a.to}`).join("; "));
   if (Object.keys(o.broad_move).length) out.push("", "Широкий рух: " + JSON.stringify(o.broad_move));
   if (o.not_checked.length) out.push("", "Не перевірено: " + o.not_checked.join("; "));
   return out.join("\n") + "\n";

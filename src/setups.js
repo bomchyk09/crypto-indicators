@@ -1,4 +1,5 @@
-// Живі сетапи за правилами docs/js/strategy.js (ті самі, що на сайті) по всіх монетах і ТФ 1h / 4h / 1d.
+// Живі сетапи за правилами docs/js/strategy.js (ті самі, що на сайті) по всіх монетах і ТФ 4h / 1d.
+// 1h вимкнено 22.12.2026: на повній історії правила збиткові щороку (−0,070R, 94 814 угод). Повернути — додати "1h" у LIVE_TF.
 // Порівнює з попереднім запуском: нові входи, виходи (з результатом у R), відкриті позиції.
 // Біржа: Binance, резерв — Kraken (усі ТФ монети з однієї біржі; зміна біржі → події цього запуску не пишуться).
 // Пише data/setups.json, data/setups_state.json, дописує data/setups_journal.csv. Лише публічні дані, без торгівлі.
@@ -12,6 +13,7 @@ const ROOT = path.join(__dirname, "..");
 const DATA = path.join(ROOT, "data"); fs.mkdirSync(DATA, { recursive: true });
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
 const TF = { "1h": 3600e3, "4h": 4 * 3600e3, "1d": 864e5 }, HTF = { "1h": "4h", "4h": "1d", "1d": null };
+const LIVE_TF = ["4h", "1d"]; // 4h — лише журнал, без сповіщень (config/alerts.json)
 const r = (x, n = 6) => (x == null || !isFinite(x) ? null : +(+x).toPrecision(n));
 const iso = t => new Date(t).toISOString().slice(0, 16).replace("T", " ");
 
@@ -33,13 +35,13 @@ async function kraken(sym, tf) {
   const k = j.result[Object.keys(j.result).find(x => x !== "last")];
   return { t: k.map(x => x[0] * 1000), o: k.map(x => +x[1]), h: k.map(x => +x[2]), l: k.map(x => +x[3]), c: k.map(x => +x[4]), v: k.map(x => +x[6] * +x[5]) };
 }
-// Усі три ТФ монети — з ОДНІЄЇ біржі (інакше 1h/4h/1d не узгоджені): Binance, а якщо хоч один ТФ недоступний — Kraken.
+// Усі ТФ монети — з ОДНІЄЇ біржі (інакше вони не узгоджені): Binance, а якщо хоч один ТФ недоступний — Kraken.
 async function coinData(sym) {
   const errs = [];
   for (const [name, f] of [["Binance", binance], ["Kraken", kraken]]) {
     try {
       const d = {};
-      for (const tf of ["1d", "4h", "1h"]) { d[tf] = await f(sym, tf); if (d[tf].c.length < 250) throw new Error(`${tf}: мало свічок (${d[tf].c.length})`); await new Promise(z => setTimeout(z, 150)); }
+      for (const tf of [...LIVE_TF].reverse()) { d[tf] = await f(sym, tf); if (d[tf].c.length < 250) throw new Error(`${tf}: мало свічок (${d[tf].c.length})`); await new Promise(z => setTimeout(z, 150)); }
       return { src: name, d, errs };
     } catch (e) { errs.push(`${name}: ${e.message}`); }
   }
@@ -62,8 +64,8 @@ async function fng() {
   try { edge = JSON.parse(fs.readFileSync(path.join(DATA, "strategy_bt.json"), "utf8")); } catch {}
   const out = {
     generated_utc: new Date().toISOString(),
-    rules: "вхід: оцінка перетинає ±3 + старший ТФ згоден (1h→4h, 4h→1d); стоп 2 ATR (1R); ціль 1 = 1R (половина, стоп у беззбиток); ціль 2 = 3R; вихід — розворот Supertrend або оцінка через 0",
-    reliability: "Перевага на історії: 1d — так (невелика), 1h — ≈ 0, 4h — ні. Див. гілку backtest/strategy.md.",
+    rules: "вхід: оцінка перетинає ±3 + старший ТФ згоден (4h→1d); стоп 2 ATR (1R); ціль 1 = 1R (половина, стоп у беззбиток); ціль 2 = 3R; вихід — розворот Supertrend або оцінка через 0",
+    reliability: "Статус: 1d — спостереження (слідування тренду: на повній історії +0,08R на угоду, момент входу переваги не додає); 4h — лише журнал (≈ 0); 1h — вимкнено (збитково). Перевірка 22.12.2026, 56 монет.",
     fear_greed: await fng(),
     events: [], open: [], coins: {}, errors: [], warnings: [],
   };
@@ -74,7 +76,7 @@ async function fng() {
       if (errs.length) out.warnings.push(`${sym}: основна біржа недоступна (${errs.join(" | ")}) — дані з ${src}`);
       const R = {}; for (const tf in d) R[tf] = IND.all(d[tf]);
       out.coins[sym] = {};
-      for (const tf of ["1h", "4h", "1d"]) {
+      for (const tf of LIVE_TF) {
         const x = d[tf], N = x.c.length - 1, h = HTF[tf];
         const htf = h ? S.alignHTF(x.t, TF[tf], { t: d[h].t, comp: R[h].comp, ms: TF[h] }) : null;
         const res = S.run(x, R[tf], htf, N - 1);
@@ -107,7 +109,7 @@ async function fng() {
       }
     } catch (e) {
       out.errors.push(`${sym}: ${e.message}`);
-      if (prev) for (const tf of ["1h", "4h", "1d"]) state[`${sym}|${tf}`] = prev[`${sym}|${tf}`] ?? null;
+      if (prev) for (const tf of LIVE_TF) state[`${sym}|${tf}`] = prev[`${sym}|${tf}`] ?? null;
     }
   }
   if (!prev) out.note = "Перший запуск: базовий стан записано, події з'являться з наступного запуску.";

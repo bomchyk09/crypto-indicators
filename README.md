@@ -53,4 +53,4 @@ BTC, ETH, SOL, BNB, AVAX, ATOM, NEAR, ADA, ALGO, TRX, JUP, EGLD, INJ, DOT, VET, 
 Стан ринку, не прогноз і не інвестиційна порада.
 
 ## Живий графік
-https://bomchyk09.github.io/crypto-indicators/ — 24 монети, 1h/4h/1d, індикатори, рівні, входи/виходи за правилами (docs/js/strategy.js). Дані — публічний WebSocket Binance, рахується в браузері.
+https://bomchyk09.github.io/crypto-indicators/ — 24 монети, 1h/4h/1d, індикатори, рівні, входи/виходи за правилами на 4h і 1d (docs/js/strategy.js; 1h вимкнено — збитково на повній історії). Дані — публічний WebSocket Binance, рахується в браузері.
