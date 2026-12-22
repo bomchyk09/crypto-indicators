@@ -6,11 +6,12 @@
     "extended": { "name": "розширений список", "price_pct": 15 }
   },
   "broad_move_min": 8,
-  "journal_signals": {
+  "_comment_signals": "journal_signals — окремі сповіщення: лише сигнали, що пройшли перевірку на повній історії (22.12.2026 — жоден). observe_signals — спостереження: лише рядок у щоденному огляді. Пробої рівнів (ta_level) не сповіщаються: на історії не несуть інформації.",
+  "journal_signals": {},
+  "observe_signals": {
     "composite": ["бичачий", "ведмежий"],
     "donchian":  ["пробій вгору"],
-    "rsi_zone":  ["перекупленість", "перепроданість"],
-    "ta_level":  ["пробито опір", "пробито підтримку"]
+    "rsi_zone":  ["перекупленість", "перепроданість"]
   },
-  "setups": { "window_minutes": 1455, "entries_tf": ["1d", "4h"], "exits_tf": ["1d"] }
+  "setups": { "window_minutes": 1455, "entries_tf": ["1d"], "exits_tf": ["1d"] }
 }

@@ -117,7 +117,9 @@ function compute(){
  const d=st.d,N=d.c.length-1,tfx=TFS.find(x=>x[0]===st.tf);
  st.R=IND.all(d);
  let htf=null;if(st.h){st.Rh=IND.all(st.h);htf=STRAT.alignHTF(d.t,tfx[2],{t:st.h.t,comp:st.Rh.comp,ms:TFS.find(x=>x[0]===tfx[3])[2]})}
- st.htf=htf;st.res=STRAT.run(d,st.R,htf,N-1);st.cur=STRAT.current(d,st.R,htf,st.res,N-1);
+ st.htf=htf;
+ if(st.tf==="1h"){st.res={trades:[],open:null,stats:STRAT.stats([])};st.cur={kind:"off",side:0,title:"ВХОДИ НА 1h ВИМКНЕНО",lines:["На повній історії (56 монет, 94 814 угод) правила на 1h збиткові щороку: у середньому −0,070R на угоду після комісій.","Графік, індикатори й рівні працюють як опис ринку."]}}
+ else{st.res=STRAT.run(d,st.R,htf,N-1);st.cur=STRAT.current(d,st.R,htf,st.res,N-1)}
  st.ta=TA.analyze(st.coin,st.R,d,N,st.BT);
  renderSide();draw();paneH();
  st.lastCalc=Date.now();
@@ -127,7 +129,7 @@ function renderSide(){
  $("price").textContent=fmt(c)+" $";const ch=(c/p0-1)*100;$("chg").innerHTML=` <b class="${ch>=0?"up":"dn"}">${ch>=0?"+":""}${ch.toFixed(2).replace(".",",")} %</b> за свічку`;
  const cu=st.cur,box=$("setup");box.className="card setup "+(cu.side>0?"long":cu.side<0?"short":"wait");
  const s=st.res.stats;
- const edge=s.all.n?` Історично на цій монеті й ТФ: ${s.all.n} угод, виграшних ${String(s.all.win).replace(".",",")} %, середній результат ${s.all.avgR>0?"+":""}${String(s.all.avgR).replace(".",",")}R.`:" На цій монеті й ТФ угод за правилами ще не було.";
+ const edge=st.tf==="1h"?"Перевірка 22.12.2026.":s.all.n?` Історично на цій монеті й ТФ: ${s.all.n} угод, виграшних ${String(s.all.win).replace(".",",")} %, середній результат ${s.all.avgR>0?"+":""}${String(s.all.avgR).replace(".",",")}R.`:" На цій монеті й ТФ угод за правилами ще не було.";
  box.innerHTML=`<h2>${esc(cu.title)}</h2><div class="note">${esc(st.coin)} · ${esc(TFS.find(x=>x[0]===st.tf)[1])} · закрита свічка</div><ul>${cu.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><p class="note">${esc(edge)}</p>`;
  $("stats").innerHTML=s.all.n?`<table><tr><th></th><th class="n">Угод</th><th class="n">Виграш, %</th><th class="n">Сер. R</th><th class="n">Сума R</th><th class="n">Просід., R</th></tr>${["all","long","short"].map(k=>s[k].n?`<tr><td>${{all:"Усі",long:"Лонги",short:"Шорти"}[k]}</td><td class="n">${s[k].n}</td><td class="n">${s[k].win}</td><td class="n ${s[k].avgR>0?"up":"dn"}">${s[k].avgR}</td><td class="n">${s[k].totalR}</td><td class="n">${s[k].maxDDR}</td></tr>`:"").join("")}</table>`:"Угод за правилами на цьому відрізку не було.";
  const tr=st.res.trades.slice(-8).reverse();
