@@ -2,7 +2,12 @@ name: setups
 
 # Щогодини: живі входи/виходи за правилами strategy.js на 4h / 1d по всіх монетах.
 # Результат — гілка setups (перезаписується). Публічні дані Binance (резерв — Kraken), без ключів і без торгівлі.
+# GitHub часто пропускає щогодинний розклад (22–23.12.2026: паузи близько 6 год), тому сетапи запускає
+# і нічна перевірка Claude — тим самим push гілки run/<дата-час>, що й indicators.
+# Видаляє цю гілку лише indicators.yml.
 on:
+  push:
+    branches: ["run/**"]           # запуск на вимогу (код завжди береться з main)
   schedule:
     - cron: "7 * * * *"            # UTC, щогодини о :07 (після закриття годинної свічки)
   workflow_dispatch:
@@ -20,6 +25,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main                # гілку run/* може вже видалити indicators, тож код беремо з main
       - name: Tests gate (зламаний код не публікує результатів)
         run: node tests/run.js
       - name: Restore state, journal and backtest stats (guarded)
