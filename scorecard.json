@@ -1,22 +1,22 @@
 {
- "generated_utc": "2026-12-22T04:35:24.864Z",
- "pending_7d": 149,
+ "generated_utc": "2026-12-23T01:42:49.939Z",
+ "pending_7d": 152,
  "note": "Живі сигнали бота. Влучання — частка випадків, коли ціна пішла в очікуваний бік; поруч — те саме для звичайного дня цієї монети (365 д). Перевага — п.п. Висновок — від 30 випадків.",
  "rows": [
   {
    "signal": "УСІ ВЕДМЕЖІ",
    "d1": {
-    "n": 218,
-    "hit": 62.4,
-    "base_hit": 53.7,
-    "edge": 1.35,
+    "n": 225,
+    "hit": 61.3,
+    "base_hit": 53.6,
+    "edge": 1.19,
     "enough": true
    },
    "d7": {
-    "n": 192,
-    "hit": 60.4,
-    "base_hit": 57.3,
-    "edge": 2.62,
+    "n": 200,
+    "hit": 58.5,
+    "base_hit": 57.1,
+    "edge": 2.32,
     "enough": true
    }
   },
@@ -26,65 +26,99 @@
     "n": 138,
     "hit": 47.1,
     "base_hit": 45.9,
-    "edge": -0.71,
+    "edge": -0.72,
     "enough": true
    },
    "d7": {
-    "n": 116,
-    "hit": 36.2,
-    "base_hit": 42.7,
-    "edge": -3.89,
+    "n": 117,
+    "hit": 36.8,
+    "base_hit": 42.9,
+    "edge": -3.81,
     "enough": true
    }
   },
   {
    "signal": "ta_level: пробито підтримку",
    "d1": {
-    "n": 121,
-    "hit": 66.9,
-    "base_hit": 53.9,
-    "edge": 2.61,
+    "n": 141,
+    "hit": 58.9,
+    "base_hit": 53.8,
+    "edge": 1.69,
     "enough": true
    },
    "d7": {
-    "n": 102,
-    "hit": 58.8,
-    "base_hit": 57.1,
-    "edge": 1.1,
+    "n": 106,
+    "hit": 57.5,
+    "base_hit": 56.9,
+    "edge": 1.02,
     "enough": true
    }
   },
   {
    "signal": "ta_level: пробито опір",
    "d1": {
-    "n": 111,
-    "hit": 42.3,
-    "base_hit": 46.2,
-    "edge": -0.75,
+    "n": 112,
+    "hit": 42.9,
+    "base_hit": 46.3,
+    "edge": -0.73,
     "enough": true
    },
    "d7": {
-    "n": 57,
-    "hit": 26.3,
-    "base_hit": 43.8,
-    "edge": -6.33,
+    "n": 59,
+    "hit": 28.8,
+    "base_hit": 44.1,
+    "edge": -5.86,
     "enough": true
    }
   },
   {
    "signal": "tsmom: −3",
    "d1": {
-    "n": 54,
-    "hit": 72.2,
-    "base_hit": 54.1,
-    "edge": 2.65,
+    "n": 56,
+    "hit": 69.6,
+    "base_hit": 53.9,
+    "edge": 2.47,
     "enough": true
    },
    "d7": {
     "n": 51,
     "hit": 66.7,
-    "base_hit": 57.9,
-    "edge": 3.39,
+    "base_hit": 57.7,
+    "edge": 3.43,
+    "enough": true
+   }
+  },
+  {
+   "signal": "composite: ведмежий",
+   "d1": {
+    "n": 49,
+    "hit": 61.2,
+    "base_hit": 53.8,
+    "edge": 1.19,
+    "enough": true
+   },
+   "d7": {
+    "n": 41,
+    "hit": 65.9,
+    "base_hit": 57,
+    "edge": 3.98,
+    "enough": true
+   }
+  },
+  {
+   "signal": "cmf: відплив",
+   "d1": {
+    "n": 46,
+    "hit": 58.7,
+    "base_hit": 52.8,
+    "edge": 0.28,
+    "enough": true
+   },
+   "d7": {
+    "n": 39,
+    "hit": 59,
+    "base_hit": 57.5,
+    "edge": 2.43,
     "enough": true
    }
   },
@@ -93,49 +127,15 @@
    "d1": {
     "n": 41,
     "hit": 56.1,
-    "base_hit": 46.3,
-    "edge": -1.26,
+    "base_hit": 46.4,
+    "edge": -1.27,
     "enough": true
    },
    "d7": {
     "n": 38,
     "hit": 50,
-    "base_hit": 42.2,
-    "edge": 0.63,
-    "enough": true
-   }
-  },
-  {
-   "signal": "composite: ведмежий",
-   "d1": {
-    "n": 48,
-    "hit": 62.5,
-    "base_hit": 54,
-    "edge": 1.24,
-    "enough": true
-   },
-   "d7": {
-    "n": 38,
-    "hit": 71.1,
-    "base_hit": 57.1,
-    "edge": 5.05,
-    "enough": true
-   }
-  },
-  {
-   "signal": "cmf: відплив",
-   "d1": {
-    "n": 45,
-    "hit": 57.8,
-    "base_hit": 52.8,
-    "edge": 0.28,
-    "enough": true
-   },
-   "d7": {
-    "n": 35,
-    "hit": 62.9,
-    "base_hit": 57.6,
-    "edge": 2.95,
+    "base_hit": 42.4,
+    "edge": 0.59,
     "enough": true
    }
   },
@@ -144,15 +144,15 @@
    "d1": {
     "n": 41,
     "hit": 36.6,
-    "base_hit": 46.1,
-    "edge": -1.2,
+    "base_hit": 46.2,
+    "edge": -1.21,
     "enough": true
    },
    "d7": {
     "n": 35,
     "hit": 25.7,
-    "base_hit": 42,
-    "edge": -5.94,
+    "base_hit": 42.1,
+    "edge": -5.97,
     "enough": true
    }
   },
@@ -161,15 +161,15 @@
    "d1": {
     "n": 37,
     "hit": 37.8,
-    "base_hit": 45.4,
-    "edge": -2.35,
+    "base_hit": 45.5,
+    "edge": -2.36,
     "enough": true
    },
    "d7": {
     "n": 29,
     "hit": 24.1,
-    "base_hit": 43.2,
-    "edge": -6.26,
+    "base_hit": 43.4,
+    "edge": -6.28,
     "enough": false
    }
   },
@@ -178,32 +178,32 @@
    "d1": {
     "n": 26,
     "hit": 69.2,
-    "base_hit": 53.9,
-    "edge": 3.06,
+    "base_hit": 53.8,
+    "edge": 3.07,
     "enough": false
    },
    "d7": {
     "n": 25,
     "hit": 56,
-    "base_hit": 57,
-    "edge": 1.48,
+    "base_hit": 56.9,
+    "edge": 1.51,
     "enough": false
    }
   },
   {
    "signal": "macd_hist: −",
    "d1": {
-    "n": 22,
-    "hit": 59.1,
+    "n": 24,
+    "hit": 54.2,
     "base_hit": 53.9,
-    "edge": -0.58,
+    "edge": -1.37,
     "enough": false
    },
    "d7": {
-    "n": 21,
-    "hit": 33.3,
-    "base_hit": 57.4,
-    "edge": -1.26,
+    "n": 22,
+    "hit": 31.8,
+    "base_hit": 57.3,
+    "edge": -1.4,
     "enough": false
    }
   },
@@ -212,15 +212,15 @@
    "d1": {
     "n": 14,
     "hit": 50,
-    "base_hit": 52.9,
-    "edge": 0.77,
+    "base_hit": 52.8,
+    "edge": 0.78,
     "enough": false
    },
    "d7": {
     "n": 13,
     "hit": 61.5,
-    "base_hit": 57.9,
-    "edge": -0.22,
+    "base_hit": 57.7,
+    "edge": -0.19,
     "enough": false
    }
   },
@@ -229,15 +229,15 @@
    "d1": {
     "n": 9,
     "hit": 33.3,
-    "base_hit": 53.9,
-    "edge": 0.1,
+    "base_hit": 53.7,
+    "edge": 0.11,
     "enough": false
    },
    "d7": {
     "n": 9,
     "hit": 44.4,
-    "base_hit": 52.7,
-    "edge": 2.98,
+    "base_hit": 52.5,
+    "edge": 3.01,
     "enough": false
    }
   },
@@ -246,15 +246,15 @@
    "d1": {
     "n": 7,
     "hit": 71.4,
-    "base_hit": 46,
-    "edge": 2.53,
+    "base_hit": 46.1,
+    "edge": 2.51,
     "enough": false
    },
    "d7": {
-    "n": 6,
-    "hit": 50,
-    "base_hit": 46.9,
-    "edge": -5.25,
+    "n": 7,
+    "hit": 57.1,
+    "base_hit": 46.6,
+    "edge": -3.09,
     "enough": false
    }
   },
@@ -264,14 +264,14 @@
     "n": 2,
     "hit": 50,
     "base_hit": 45.2,
-    "edge": 3.29,
+    "edge": 3.25,
     "enough": false
    },
    "d7": {
     "n": 2,
     "hit": 50,
-    "base_hit": 43.6,
-    "edge": -13.82,
+    "base_hit": 43.8,
+    "edge": -13.86,
     "enough": false
    }
   },
@@ -281,14 +281,14 @@
     "n": 3,
     "hit": 100,
     "base_hit": 45.2,
-    "edge": 10.82,
+    "edge": 10.78,
     "enough": false
    },
    "d7": {
     "n": 2,
     "hit": 50,
-    "base_hit": 43.6,
-    "edge": 1.02,
+    "base_hit": 43.8,
+    "edge": 0.98,
     "enough": false
    }
   },
@@ -297,15 +297,15 @@
    "d1": {
     "n": 4,
     "hit": 50,
-    "base_hit": 44.7,
-    "edge": 0.69,
+    "base_hit": 44.6,
+    "edge": 0.68,
     "enough": false
    },
    "d7": {
     "n": 1,
     "hit": 100,
-    "base_hit": 43.6,
-    "edge": 2.08,
+    "base_hit": 43.8,
+    "edge": 2.04,
     "enough": false
    }
   },
@@ -315,14 +315,14 @@
     "n": 1,
     "hit": 100,
     "base_hit": 45.2,
-    "edge": 12.29,
+    "edge": 12.25,
     "enough": false
    },
    "d7": {
     "n": 1,
     "hit": 100,
-    "base_hit": 43.6,
-    "edge": 2.08,
+    "base_hit": 43.8,
+    "edge": 2.04,
     "enough": false
    }
   },
@@ -332,14 +332,14 @@
     "n": 1,
     "hit": 100,
     "base_hit": 45.2,
-    "edge": 24,
+    "edge": 23.96,
     "enough": false
    },
    "d7": {
     "n": 1,
     "hit": 0,
-    "base_hit": 43.6,
-    "edge": -3.6,
+    "base_hit": 43.8,
+    "edge": -3.64,
     "enough": false
    }
   },
@@ -349,14 +349,24 @@
     "n": 1,
     "hit": 0,
     "base_hit": 45.2,
-    "edge": -5.7,
+    "edge": -5.74,
     "enough": false
    },
    "d7": {
     "n": 1,
     "hit": 0,
-    "base_hit": 43.6,
-    "edge": -29.71,
+    "base_hit": 43.8,
+    "edge": -29.75,
+    "enough": false
+   }
+  },
+  {
+   "signal": "ichimoku: під хмарою",
+   "d1": {
+    "n": 1,
+    "hit": 100,
+    "base_hit": 55.9,
+    "edge": 0.13,
     "enough": false
    }
   }
