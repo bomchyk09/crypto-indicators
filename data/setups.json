@@ -1,0 +1,1453 @@
+{
+ "generated_utc": "2026-12-26T09:44:18.159Z",
+ "rules": "вхід: оцінка перетинає ±3 + старший ТФ згоден (4h→1d); стоп 2 ATR (1R); ціль 1 = 1R (половина, стоп у беззбиток); ціль 2 = 3R; вихід — розворот Supertrend або оцінка через 0",
+ "reliability": "Статус: 1d — спостереження (слідування тренду: на повній історії +0,08R на угоду, момент входу переваги не додає); 4h — лише журнал (≈ 0); 1h — вимкнено (збитково). Перевірка 22.12.2026, 56 монет.",
+ "fear_greed": {
+  "now": {
+   "value": 15,
+   "label": "Extreme Fear",
+   "date": "2026-12-26"
+  },
+  "week_ago": {
+   "value": 12,
+   "label": "Extreme Fear",
+   "date": "2026-12-19"
+  },
+  "source": "alternative.me"
+ },
+ "events": [
+  {
+   "kind": "вхід",
+   "asset": "DOT",
+   "tf": "4h",
+   "side": "шорт",
+   "entry": 0.54,
+   "stop": 0.568598,
+   "t1": 0.511402,
+   "t2": 0.454207,
+   "candle_utc": "2026-12-26 04:00"
+  }
+ ],
+ "open": [
+  {
+   "asset": "ETH",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 1565.16,
+   "composite": -1,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 117,
+    "win": 46.2,
+    "avgR": 0.213
+   },
+   "side": "шорт",
+   "entry": 1487.46,
+   "stop": 1687.99,
+   "t1": 1286.93,
+   "t2": 885.855,
+   "half_taken": false,
+   "r_now": -0.51,
+   "entered_utc": "2026-12-21 00:00"
+  },
+  {
+   "asset": "SOL",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 59.98,
+   "composite": -2,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 90,
+    "win": 52.2,
+    "avgR": 0.189
+   },
+   "side": "шорт",
+   "entry": 59.24,
+   "stop": 67.2624,
+   "t1": 51.2176,
+   "t2": 35.1729,
+   "half_taken": false,
+   "r_now": -0.27,
+   "entered_utc": "2026-12-23 00:00"
+  },
+  {
+   "asset": "BNB",
+   "tf": "4h",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+   "price": 463.7,
+   "composite": 0,
+   "htf_composite": 0,
+   "bt_coin": {
+    "n": 25,
+    "win": 48,
+    "avgR": 0.171
+   },
+   "side": "лонг",
+   "entry": 465.7,
+   "stop": 450.212,
+   "t1": 481.188,
+   "t2": 512.163,
+   "half_taken": false,
+   "r_now": -0.07,
+   "entered_utc": "2026-12-25 00:00"
+  },
+  {
+   "asset": "AVAX",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 5.718,
+   "composite": -3,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 85,
+    "win": 43.5,
+    "avgR": 0.002
+   },
+   "side": "шорт",
+   "entry": 5.734,
+   "stop": 6.43364,
+   "t1": 5.03436,
+   "t2": 3.63509,
+   "half_taken": false,
+   "r_now": -0.29,
+   "entered_utc": "2026-12-21 00:00"
+  },
+  {
+   "asset": "NEAR",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 2.241,
+   "composite": -5,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 85,
+    "win": 45.9,
+    "avgR": 0.137
+   },
+   "side": "шорт",
+   "entry": 2.62,
+   "stop": 3.27359,
+   "t1": 1.96641,
+   "t2": 0.659244,
+   "half_taken": false,
+   "r_now": 0.56,
+   "entered_utc": "2026-12-10 00:00"
+  },
+  {
+   "asset": "ADA",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.1272,
+   "composite": -4,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 115,
+    "win": 45.2,
+    "avgR": 0.13
+   },
+   "side": "шорт",
+   "entry": 0.1275,
+   "stop": 0.14707,
+   "t1": 0.10793,
+   "t2": 0.0687909,
+   "half_taken": false,
+   "r_now": -0.16,
+   "entered_utc": "2026-12-23 00:00"
+  },
+  {
+   "asset": "ALGO",
+   "tf": "4h",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+   "price": 0.1062,
+   "composite": 0,
+   "htf_composite": 2,
+   "bt_coin": {
+    "n": 23,
+    "win": 43.5,
+    "avgR": -0.107
+   },
+   "side": "лонг",
+   "entry": 0.1099,
+   "stop": 0.10109,
+   "t1": 0.11871,
+   "t2": 0.13633,
+   "half_taken": false,
+   "r_now": -0.44,
+   "entered_utc": "2026-12-22 20:00"
+  },
+  {
+   "asset": "ALGO",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+   "price": 0.1062,
+   "composite": 2,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 114,
+    "win": 44.7,
+    "avgR": -0.003
+   },
+   "side": "лонг",
+   "entry": 0.0964,
+   "stop": 0.0723693,
+   "t1": 0.120431,
+   "t2": 0.168492,
+   "half_taken": false,
+   "r_now": 0.52,
+   "entered_utc": "2026-12-10 00:00"
+  },
+  {
+   "asset": "JUP",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.1956,
+   "composite": -3,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 44,
+    "win": 38.6,
+    "avgR": -0.028
+   },
+   "side": "шорт",
+   "entry": 0.2284,
+   "stop": 0.2284,
+   "t1": 0.187681,
+   "t2": 0.106242,
+   "half_taken": true,
+   "r_now": 0.67,
+   "entered_utc": "2026-12-02 00:00"
+  },
+  {
+   "asset": "INJ",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 5.23,
+   "composite": -1,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 79,
+    "win": 48.1,
+    "avgR": 0.059
+   },
+   "side": "шорт",
+   "entry": 6.296,
+   "stop": 6.296,
+   "t1": 4.81784,
+   "t2": 1.86152,
+   "half_taken": true,
+   "r_now": 0.71,
+   "entered_utc": "2026-11-23 00:00"
+  },
+  {
+   "asset": "DOT",
+   "tf": "4h",
+   "source": "Binance",
+   "state": "setup",
+   "title": "НОВИЙ СЕТАП: ШОРТ",
+   "price": 0.536,
+   "composite": -3,
+   "htf_composite": -4,
+   "bt_coin": {
+    "n": 23,
+    "win": 39.1,
+    "avgR": 0.022
+   },
+   "side": "шорт",
+   "entry": 0.54,
+   "stop": 0.568598,
+   "t1": 0.511402,
+   "t2": 0.454207,
+   "half_taken": false,
+   "r_now": 0,
+   "entered_utc": "2026-12-26 04:00"
+  },
+  {
+   "asset": "DOT",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.536,
+   "composite": -4,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 80,
+    "win": 48.8,
+    "avgR": 0.113
+   },
+   "side": "шорт",
+   "entry": 0.909,
+   "stop": 0.909,
+   "t1": 0.749179,
+   "t2": 0.429537,
+   "half_taken": true,
+   "r_now": 2.18,
+   "entered_utc": "2026-10-29 00:00"
+  },
+  {
+   "asset": "VET",
+   "tf": "4h",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+   "price": 0.004438,
+   "composite": 2,
+   "htf_composite": 0,
+   "bt_coin": {
+    "n": 19,
+    "win": 84.2,
+    "avgR": 0.674
+   },
+   "side": "лонг",
+   "entry": 0.004635,
+   "stop": 0.00435331,
+   "t1": 0.00491669,
+   "t2": 0.00548008,
+   "half_taken": false,
+   "r_now": -0.7,
+   "entered_utc": "2026-12-24 20:00"
+  },
+  {
+   "asset": "PUMP",
+   "tf": "4h",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+   "price": 0.003095,
+   "composite": 4,
+   "htf_composite": 5,
+   "bt_coin": {
+    "n": 20,
+    "win": 50,
+    "avgR": -0.037
+   },
+   "side": "лонг",
+   "entry": 0.002907,
+   "stop": 0.002907,
+   "t1": 0.00312236,
+   "t2": 0.00355307,
+   "half_taken": true,
+   "r_now": 0.84,
+   "entered_utc": "2026-12-24 04:00"
+  },
+  {
+   "asset": "PUMP",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+   "price": 0.003095,
+   "composite": 5,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 9,
+    "win": 66.7,
+    "avgR": 0.397
+   },
+   "side": "лонг",
+   "entry": 0.003185,
+   "stop": 0.00265501,
+   "t1": 0.00371499,
+   "t2": 0.00477497,
+   "half_taken": false,
+   "r_now": -0.02,
+   "entered_utc": "2026-12-24 00:00"
+  },
+  {
+   "asset": "APT",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.3431,
+   "composite": -3,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 50,
+    "win": 46,
+    "avgR": 0.088
+   },
+   "side": "шорт",
+   "entry": 0.6168,
+   "stop": 0.6168,
+   "t1": 0.484234,
+   "t2": 0.219103,
+   "half_taken": true,
+   "r_now": 1.99,
+   "entered_utc": "2026-10-29 00:00"
+  },
+  {
+   "asset": "HBAR",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.04649,
+   "composite": -4,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 90,
+    "win": 55.6,
+    "avgR": 0.192
+   },
+   "side": "шорт",
+   "entry": 0.05,
+   "stop": 0.05973,
+   "t1": 0.04027,
+   "t2": 0.0208099,
+   "half_taken": false,
+   "r_now": 0.27,
+   "entered_utc": "2026-12-06 00:00"
+  },
+  {
+   "asset": "ONDO",
+   "tf": "4h",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.1546,
+   "composite": -4,
+   "htf_composite": -6,
+   "bt_coin": {
+    "n": 26,
+    "win": 46.2,
+    "avgR": 0.117
+   },
+   "side": "шорт",
+   "entry": 0.1633,
+   "stop": 0.177026,
+   "t1": 0.149574,
+   "t2": 0.122122,
+   "half_taken": false,
+   "r_now": 0.57,
+   "entered_utc": "2026-12-25 00:00"
+  },
+  {
+   "asset": "SUI",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.5775,
+   "composite": -3,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 40,
+    "win": 62.5,
+    "avgR": 0.271
+   },
+   "side": "шорт",
+   "entry": 0.5776,
+   "stop": 0.665998,
+   "t1": 0.489202,
+   "t2": 0.312406,
+   "half_taken": false,
+   "r_now": -0.12,
+   "entered_utc": "2026-12-13 00:00"
+  },
+  {
+   "asset": "FIL",
+   "tf": "4h",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.4373,
+   "composite": -4,
+   "htf_composite": -3,
+   "bt_coin": {
+    "n": 23,
+    "win": 60.9,
+    "avgR": 0.36
+   },
+   "side": "шорт",
+   "entry": 0.4459,
+   "stop": 0.475361,
+   "t1": 0.416439,
+   "t2": 0.357518,
+   "half_taken": false,
+   "r_now": 0.36,
+   "entered_utc": "2026-12-23 00:00"
+  },
+  {
+   "asset": "FIL",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.4373,
+   "composite": -3,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 78,
+    "win": 55.1,
+    "avgR": 0.132
+   },
+   "side": "шорт",
+   "entry": 0.4575,
+   "stop": 0.540303,
+   "t1": 0.374697,
+   "t2": 0.209092,
+   "half_taken": false,
+   "r_now": 0.13,
+   "entered_utc": "2026-12-19 00:00"
+  },
+  {
+   "asset": "RSR",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 0.000984,
+   "composite": -3,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 84,
+    "win": 47.6,
+    "avgR": -0.068
+   },
+   "side": "шорт",
+   "entry": 0.001486,
+   "stop": 0.001486,
+   "t1": 0.00115194,
+   "t2": 0.000483828,
+   "half_taken": true,
+   "r_now": 1.44,
+   "entered_utc": "2026-11-12 00:00"
+  },
+  {
+   "asset": "ZIL",
+   "tf": "4h",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+   "price": 0.001032,
+   "composite": 1,
+   "htf_composite": 0,
+   "bt_coin": {
+    "n": 23,
+    "win": 56.5,
+    "avgR": 0.186
+   },
+   "side": "лонг",
+   "entry": 0.001101,
+   "stop": 0.000920256,
+   "t1": 0.00128174,
+   "t2": 0.00164323,
+   "half_taken": false,
+   "r_now": -0.27,
+   "entered_utc": "2026-12-25 20:00"
+  },
+  {
+   "asset": "LINK",
+   "tf": "1d",
+   "source": "Binance",
+   "state": "open",
+   "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+   "price": 7.794,
+   "composite": -1,
+   "htf_composite": null,
+   "bt_coin": {
+    "n": 107,
+    "win": 45.8,
+    "avgR": 0.039
+   },
+   "side": "шорт",
+   "entry": 10.411,
+   "stop": 10.411,
+   "t1": 9.04998,
+   "t2": 6.32794,
+   "half_taken": true,
+   "r_now": 1.81,
+   "entered_utc": "2026-11-08 00:00"
+  }
+ ],
+ "coins": {
+  "BTC": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 48986.8,
+    "composite": 2,
+    "htf_composite": 0,
+    "bt_coin": {
+     "n": 29,
+     "win": 34.5,
+     "avgR": -0.214
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 48986.8,
+    "composite": 0,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 126,
+     "win": 45.2,
+     "avgR": 0.124
+    }
+   }
+  },
+  "ETH": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 1565.16,
+    "composite": 3,
+    "htf_composite": -1,
+    "bt_coin": {
+     "n": 30,
+     "win": 30,
+     "avgR": -0.441
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 1565.16,
+    "composite": -1,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 117,
+     "win": 46.2,
+     "avgR": 0.213
+    },
+    "side": "шорт",
+    "entry": 1487.46,
+    "stop": 1687.99,
+    "t1": 1286.93,
+    "t2": 885.855,
+    "half_taken": false,
+    "r_now": -0.51,
+    "entered_utc": "2026-12-21 00:00"
+   }
+  },
+  "SOL": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 59.98,
+    "composite": 1,
+    "htf_composite": -2,
+    "bt_coin": {
+     "n": 26,
+     "win": 38.5,
+     "avgR": 0.024
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 59.98,
+    "composite": -2,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 90,
+     "win": 52.2,
+     "avgR": 0.189
+    },
+    "side": "шорт",
+    "entry": 59.24,
+    "stop": 67.2624,
+    "t1": 51.2176,
+    "t2": 35.1729,
+    "half_taken": false,
+    "r_now": -0.27,
+    "entered_utc": "2026-12-23 00:00"
+   }
+  },
+  "BNB": {
+   "4h": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+    "price": 463.7,
+    "composite": 0,
+    "htf_composite": 0,
+    "bt_coin": {
+     "n": 25,
+     "win": 48,
+     "avgR": 0.171
+    },
+    "side": "лонг",
+    "entry": 465.7,
+    "stop": 450.212,
+    "t1": 481.188,
+    "t2": 512.163,
+    "half_taken": false,
+    "r_now": -0.07,
+    "entered_utc": "2026-12-25 00:00"
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 463.7,
+    "composite": 0,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 130,
+     "win": 40,
+     "avgR": 0.019
+    }
+   }
+  },
+  "AVAX": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 5.718,
+    "composite": -1,
+    "htf_composite": -3,
+    "bt_coin": {
+     "n": 32,
+     "win": 28.1,
+     "avgR": -0.459
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 5.718,
+    "composite": -3,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 85,
+     "win": 43.5,
+     "avgR": 0.002
+    },
+    "side": "шорт",
+    "entry": 5.734,
+    "stop": 6.43364,
+    "t1": 5.03436,
+    "t2": 3.63509,
+    "half_taken": false,
+    "r_now": -0.29,
+    "entered_utc": "2026-12-21 00:00"
+   }
+  },
+  "ATOM": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.946,
+    "composite": -1,
+    "htf_composite": -4,
+    "bt_coin": {
+     "n": 23,
+     "win": 43.5,
+     "avgR": 0.038
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.946,
+    "composite": -4,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 115,
+     "win": 40,
+     "avgR": -0.02
+    }
+   }
+  },
+  "NEAR": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 2.241,
+    "composite": 0,
+    "htf_composite": -5,
+    "bt_coin": {
+     "n": 28,
+     "win": 46.4,
+     "avgR": -0.07
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 2.241,
+    "composite": -5,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 85,
+     "win": 45.9,
+     "avgR": 0.137
+    },
+    "side": "шорт",
+    "entry": 2.62,
+    "stop": 3.27359,
+    "t1": 1.96641,
+    "t2": 0.659244,
+    "half_taken": false,
+    "r_now": 0.56,
+    "entered_utc": "2026-12-10 00:00"
+   }
+  },
+  "ADA": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.1272,
+    "composite": 0,
+    "htf_composite": -4,
+    "bt_coin": {
+     "n": 25,
+     "win": 60,
+     "avgR": 0.025
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.1272,
+    "composite": -4,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 115,
+     "win": 45.2,
+     "avgR": 0.13
+    },
+    "side": "шорт",
+    "entry": 0.1275,
+    "stop": 0.14707,
+    "t1": 0.10793,
+    "t2": 0.0687909,
+    "half_taken": false,
+    "r_now": -0.16,
+    "entered_utc": "2026-12-23 00:00"
+   }
+  },
+  "ALGO": {
+   "4h": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+    "price": 0.1062,
+    "composite": 0,
+    "htf_composite": 2,
+    "bt_coin": {
+     "n": 23,
+     "win": 43.5,
+     "avgR": -0.107
+    },
+    "side": "лонг",
+    "entry": 0.1099,
+    "stop": 0.10109,
+    "t1": 0.11871,
+    "t2": 0.13633,
+    "half_taken": false,
+    "r_now": -0.44,
+    "entered_utc": "2026-12-22 20:00"
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+    "price": 0.1062,
+    "composite": 2,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 114,
+     "win": 44.7,
+     "avgR": -0.003
+    },
+    "side": "лонг",
+    "entry": 0.0964,
+    "stop": 0.0723693,
+    "t1": 0.120431,
+    "t2": 0.168492,
+    "half_taken": false,
+    "r_now": 0.52,
+    "entered_utc": "2026-12-10 00:00"
+   }
+  },
+  "TRX": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.2862,
+    "composite": 4,
+    "htf_composite": 2,
+    "bt_coin": {
+     "n": 16,
+     "win": 68.8,
+     "avgR": 0.286
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.2862,
+    "composite": 2,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 132,
+     "win": 37.1,
+     "avgR": -0.003
+    }
+   }
+  },
+  "JUP": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.1956,
+    "composite": 0,
+    "htf_composite": -3,
+    "bt_coin": {
+     "n": 29,
+     "win": 44.8,
+     "avgR": -0.041
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.1956,
+    "composite": -3,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 44,
+     "win": 38.6,
+     "avgR": -0.028
+    },
+    "side": "шорт",
+    "entry": 0.2284,
+    "stop": 0.2284,
+    "t1": 0.187681,
+    "t2": 0.106242,
+    "half_taken": true,
+    "r_now": 0.67,
+    "entered_utc": "2026-12-02 00:00"
+   }
+  },
+  "EGLD": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 2.504,
+    "composite": 0,
+    "htf_composite": 0,
+    "bt_coin": {
+     "n": 21,
+     "win": 52.4,
+     "avgR": 0.017
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 2.504,
+    "composite": 0,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 82,
+     "win": 50,
+     "avgR": 0.167
+    }
+   }
+  },
+  "INJ": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 5.23,
+    "composite": 1,
+    "htf_composite": -1,
+    "bt_coin": {
+     "n": 30,
+     "win": 40,
+     "avgR": -0.126
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 5.23,
+    "composite": -1,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 79,
+     "win": 48.1,
+     "avgR": 0.059
+    },
+    "side": "шорт",
+    "entry": 6.296,
+    "stop": 6.296,
+    "t1": 4.81784,
+    "t2": 1.86152,
+    "half_taken": true,
+    "r_now": 0.71,
+    "entered_utc": "2026-11-23 00:00"
+   }
+  },
+  "DOT": {
+   "4h": {
+    "source": "Binance",
+    "state": "setup",
+    "title": "НОВИЙ СЕТАП: ШОРТ",
+    "price": 0.536,
+    "composite": -3,
+    "htf_composite": -4,
+    "bt_coin": {
+     "n": 23,
+     "win": 39.1,
+     "avgR": 0.022
+    },
+    "side": "шорт",
+    "entry": 0.54,
+    "stop": 0.568598,
+    "t1": 0.511402,
+    "t2": 0.454207,
+    "half_taken": false,
+    "r_now": 0,
+    "entered_utc": "2026-12-26 04:00"
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.536,
+    "composite": -4,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 80,
+     "win": 48.8,
+     "avgR": 0.113
+    },
+    "side": "шорт",
+    "entry": 0.909,
+    "stop": 0.909,
+    "t1": 0.749179,
+    "t2": 0.429537,
+    "half_taken": true,
+    "r_now": 2.18,
+    "entered_utc": "2026-10-29 00:00"
+   }
+  },
+  "VET": {
+   "4h": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+    "price": 0.004438,
+    "composite": 2,
+    "htf_composite": 0,
+    "bt_coin": {
+     "n": 19,
+     "win": 84.2,
+     "avgR": 0.674
+    },
+    "side": "лонг",
+    "entry": 0.004635,
+    "stop": 0.00435331,
+    "t1": 0.00491669,
+    "t2": 0.00548008,
+    "half_taken": false,
+    "r_now": -0.7,
+    "entered_utc": "2026-12-24 20:00"
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.004438,
+    "composite": 0,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 97,
+     "win": 60.8,
+     "avgR": 0.359
+    }
+   }
+  },
+  "PUMP": {
+   "4h": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+    "price": 0.003095,
+    "composite": 4,
+    "htf_composite": 5,
+    "bt_coin": {
+     "n": 20,
+     "win": 50,
+     "avgR": -0.037
+    },
+    "side": "лонг",
+    "entry": 0.002907,
+    "stop": 0.002907,
+    "t1": 0.00312236,
+    "t2": 0.00355307,
+    "half_taken": true,
+    "r_now": 0.84,
+    "entered_utc": "2026-12-24 04:00"
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+    "price": 0.003095,
+    "composite": 5,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 9,
+     "win": 66.7,
+     "avgR": 0.397
+    },
+    "side": "лонг",
+    "entry": 0.003185,
+    "stop": 0.00265501,
+    "t1": 0.00371499,
+    "t2": 0.00477497,
+    "half_taken": false,
+    "r_now": -0.02,
+    "entered_utc": "2026-12-24 00:00"
+   }
+  },
+  "APT": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.3431,
+    "composite": -1,
+    "htf_composite": -3,
+    "bt_coin": {
+     "n": 27,
+     "win": 40.7,
+     "avgR": -0.045
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.3431,
+    "composite": -3,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 50,
+     "win": 46,
+     "avgR": 0.088
+    },
+    "side": "шорт",
+    "entry": 0.6168,
+    "stop": 0.6168,
+    "t1": 0.484234,
+    "t2": 0.219103,
+    "half_taken": true,
+    "r_now": 1.99,
+    "entered_utc": "2026-10-29 00:00"
+   }
+  },
+  "HBAR": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.04649,
+    "composite": 0,
+    "htf_composite": -4,
+    "bt_coin": {
+     "n": 25,
+     "win": 64,
+     "avgR": 0.137
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.04649,
+    "composite": -4,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 90,
+     "win": 55.6,
+     "avgR": 0.192
+    },
+    "side": "шорт",
+    "entry": 0.05,
+    "stop": 0.05973,
+    "t1": 0.04027,
+    "t2": 0.0208099,
+    "half_taken": false,
+    "r_now": 0.27,
+    "entered_utc": "2026-12-06 00:00"
+   }
+  },
+  "ONDO": {
+   "4h": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.1546,
+    "composite": -4,
+    "htf_composite": -6,
+    "bt_coin": {
+     "n": 26,
+     "win": 46.2,
+     "avgR": 0.117
+    },
+    "side": "шорт",
+    "entry": 0.1633,
+    "stop": 0.177026,
+    "t1": 0.149574,
+    "t2": 0.122122,
+    "half_taken": false,
+    "r_now": 0.57,
+    "entered_utc": "2026-12-25 00:00"
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.1546,
+    "composite": -6,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 16,
+     "win": 43.8,
+     "avgR": 0.207
+    }
+   }
+  },
+  "SUI": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.5775,
+    "composite": 1,
+    "htf_composite": -3,
+    "bt_coin": {
+     "n": 26,
+     "win": 50,
+     "avgR": 0.028
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.5775,
+    "composite": -3,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 40,
+     "win": 62.5,
+     "avgR": 0.271
+    },
+    "side": "шорт",
+    "entry": 0.5776,
+    "stop": 0.665998,
+    "t1": 0.489202,
+    "t2": 0.312406,
+    "half_taken": false,
+    "r_now": -0.12,
+    "entered_utc": "2026-12-13 00:00"
+   }
+  },
+  "FIL": {
+   "4h": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.4373,
+    "composite": -4,
+    "htf_composite": -3,
+    "bt_coin": {
+     "n": 23,
+     "win": 60.9,
+     "avgR": 0.36
+    },
+    "side": "шорт",
+    "entry": 0.4459,
+    "stop": 0.475361,
+    "t1": 0.416439,
+    "t2": 0.357518,
+    "half_taken": false,
+    "r_now": 0.36,
+    "entered_utc": "2026-12-23 00:00"
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.4373,
+    "composite": -3,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 78,
+     "win": 55.1,
+     "avgR": 0.132
+    },
+    "side": "шорт",
+    "entry": 0.4575,
+    "stop": 0.540303,
+    "t1": 0.374697,
+    "t2": 0.209092,
+    "half_taken": false,
+    "r_now": 0.13,
+    "entered_utc": "2026-12-19 00:00"
+   }
+  },
+  "RSR": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.000984,
+    "composite": 0,
+    "htf_composite": -3,
+    "bt_coin": {
+     "n": 25,
+     "win": 60,
+     "avgR": 0.191
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 0.000984,
+    "composite": -3,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 84,
+     "win": 47.6,
+     "avgR": -0.068
+    },
+    "side": "шорт",
+    "entry": 0.001486,
+    "stop": 0.001486,
+    "t1": 0.00115194,
+    "t2": 0.000483828,
+    "half_taken": true,
+    "r_now": 1.44,
+    "entered_utc": "2026-11-12 00:00"
+   }
+  },
+  "ZIL": {
+   "4h": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ЛОНГ",
+    "price": 0.001032,
+    "composite": 1,
+    "htf_composite": 0,
+    "bt_coin": {
+     "n": 23,
+     "win": 56.5,
+     "avgR": 0.186
+    },
+    "side": "лонг",
+    "entry": 0.001101,
+    "stop": 0.000920256,
+    "t1": 0.00128174,
+    "t2": 0.00164323,
+    "half_taken": false,
+    "r_now": -0.27,
+    "entered_utc": "2026-12-25 20:00"
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 0.001032,
+    "composite": 0,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 92,
+     "win": 45.7,
+     "avgR": 0.063
+    }
+   }
+  },
+  "LINK": {
+   "4h": {
+    "source": "Binance",
+    "state": "wait",
+    "title": "СЕТАПУ НЕМАЄ — ОЧІКУВАННЯ",
+    "price": 7.794,
+    "composite": 0,
+    "htf_composite": -1,
+    "bt_coin": {
+     "n": 19,
+     "win": 52.6,
+     "avgR": 0.114
+    }
+   },
+   "1d": {
+    "source": "Binance",
+    "state": "open",
+    "title": "ВІДКРИТА ПОЗИЦІЯ ЗА ПРАВИЛАМИ: ШОРТ",
+    "price": 7.794,
+    "composite": -1,
+    "htf_composite": null,
+    "bt_coin": {
+     "n": 107,
+     "win": 45.8,
+     "avgR": 0.039
+    },
+    "side": "шорт",
+    "entry": 10.411,
+    "stop": 10.411,
+    "t1": 9.04998,
+    "t2": 6.32794,
+    "half_taken": true,
+    "r_now": 1.81,
+    "entered_utc": "2026-11-08 00:00"
+   }
+  }
+ },
+ "errors": [],
+ "warnings": []
+}
