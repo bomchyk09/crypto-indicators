@@ -1,32 +1,49 @@
 {
- "generated_utc": "2026-12-28T12:34:14.000Z",
- "pending_7d": 165,
+ "generated_utc": "2026-12-29T11:45:29.780Z",
+ "pending_7d": 148,
  "note": "Живі сигнали бота. Влучання — частка випадків, коли ціна пішла в очікуваний бік; поруч — те саме для звичайного дня цієї монети (365 д). Перевага — п.п. Висновок — від 30 випадків.",
  "rows": [
   {
    "signal": "УСІ ВЕДМЕЖІ",
    "d1": {
-    "n": 270,
-    "hit": 64.1,
-    "base_hit": 53.8,
-    "edge": 1.13,
+    "n": 275,
+    "hit": 63.6,
+    "base_hit": 53.9,
+    "edge": 1.1,
     "enough": true
    },
    "d7": {
-    "n": 218,
-    "hit": 58.7,
+    "n": 225,
+    "hit": 56.9,
     "base_hit": 56.8,
-    "edge": 2.37,
+    "edge": 2.17,
+    "enough": true
+   }
+  },
+  {
+   "signal": "ta_level: пробито підтримку",
+   "d1": {
+    "n": 173,
+    "hit": 61.8,
+    "base_hit": 54.1,
+    "edge": 1.39,
+    "enough": true
+   },
+   "d7": {
+    "n": 141,
+    "hit": 56.7,
+    "base_hit": 56.8,
+    "edge": 0.21,
     "enough": true
    }
   },
   {
    "signal": "УСІ БИЧАЧІ",
    "d1": {
-    "n": 160,
-    "hit": 46.3,
-    "base_hit": 46,
-    "edge": -0.49,
+    "n": 163,
+    "hit": 47.2,
+    "base_hit": 46.1,
+    "edge": -0.41,
     "enough": true
    },
    "d7": {
@@ -38,36 +55,19 @@
    }
   },
   {
-   "signal": "ta_level: пробито підтримку",
-   "d1": {
-    "n": 161,
-    "hit": 60.9,
-    "base_hit": 54.1,
-    "edge": 1.45,
-    "enough": true
-   },
-   "d7": {
-    "n": 121,
-    "hit": 59.5,
-    "base_hit": 56.7,
-    "edge": 0.8,
-    "enough": true
-   }
-  },
-  {
    "signal": "ta_level: пробито опір",
    "d1": {
-    "n": 140,
-    "hit": 42.9,
+    "n": 142,
+    "hit": 43,
     "base_hit": 46.3,
-    "edge": -0.56,
+    "edge": -0.61,
     "enough": true
    },
    "d7": {
-    "n": 111,
-    "hit": 43.2,
+    "n": 112,
+    "hit": 42.9,
     "base_hit": 43.3,
-    "edge": -2.04,
+    "edge": -2.07,
     "enough": true
    }
   },
@@ -81,10 +81,10 @@
     "enough": true
    },
    "d7": {
-    "n": 54,
-    "hit": 66.7,
-    "base_hit": 57.4,
-    "edge": 3.53,
+    "n": 56,
+    "hit": 64.3,
+    "base_hit": 57.3,
+    "edge": 3.33,
     "enough": true
    }
   },
@@ -98,27 +98,27 @@
     "enough": true
    },
    "d7": {
-    "n": 48,
-    "hit": 64.6,
-    "base_hit": 56.5,
-    "edge": 3.77,
+    "n": 49,
+    "hit": 63.3,
+    "base_hit": 56.3,
+    "edge": 3.64,
     "enough": true
    }
   },
   {
    "signal": "cmf: відплив",
    "d1": {
-    "n": 62,
-    "hit": 61.3,
-    "base_hit": 53.3,
+    "n": 64,
+    "hit": 60.9,
+    "base_hit": 53.5,
     "edge": 0.36,
     "enough": true
    },
    "d7": {
-    "n": 45,
-    "hit": 60,
-    "base_hit": 57.2,
-    "edge": 2.15,
+    "n": 46,
+    "hit": 58.7,
+    "base_hit": 57.3,
+    "edge": 2.01,
     "enough": true
    }
   },
@@ -168,7 +168,7 @@
    "d7": {
     "n": 37,
     "hit": 29.7,
-    "base_hit": 43.4,
+    "base_hit": 43.3,
     "edge": -4.51,
     "enough": true
    }
@@ -186,41 +186,41 @@
     "n": 26,
     "hit": 57.7,
     "base_hit": 56.8,
-    "edge": 2.18,
+    "edge": 2.17,
     "enough": false
    }
   },
   {
    "signal": "macd_hist: −",
    "d1": {
-    "n": 24,
-    "hit": 54.2,
-    "base_hit": 54.1,
-    "edge": -1.38,
+    "n": 25,
+    "hit": 52,
+    "base_hit": 54.2,
+    "edge": -1.49,
     "enough": false
    },
    "d7": {
-    "n": 22,
-    "hit": 31.8,
-    "base_hit": 57.1,
-    "edge": -1.39,
+    "n": 24,
+    "hit": 29.2,
+    "base_hit": 57.2,
+    "edge": -1.8,
     "enough": false
    }
   },
   {
    "signal": "sma50_vs_sma200: хрест смерті",
    "d1": {
-    "n": 14,
+    "n": 16,
     "hit": 50,
-    "base_hit": 53,
-    "edge": 0.77,
+    "base_hit": 53.2,
+    "edge": 0.75,
     "enough": false
    },
    "d7": {
     "n": 14,
     "hit": 57.1,
     "base_hit": 56.9,
-    "edge": -0.3,
+    "edge": -0.29,
     "enough": false
    }
   },
@@ -229,8 +229,8 @@
    "d1": {
     "n": 10,
     "hit": 30,
-    "base_hit": 53.5,
-    "edge": -0.59,
+    "base_hit": 53.4,
+    "edge": -0.58,
     "enough": false
    },
    "d7": {
@@ -244,10 +244,10 @@
   {
    "signal": "price_vs_sma200: вище",
    "d1": {
-    "n": 8,
-    "hit": 62.5,
-    "base_hit": 46.3,
-    "edge": 2.14,
+    "n": 9,
+    "hit": 66.7,
+    "base_hit": 46.9,
+    "edge": 2.34,
     "enough": false
    },
    "d7": {
@@ -264,41 +264,41 @@
     "n": 6,
     "hit": 33.3,
     "base_hit": 46.7,
-    "edge": 0.36,
+    "edge": 0.35,
     "enough": false
    },
    "d7": {
     "n": 4,
     "hit": 75,
     "base_hit": 40.5,
-    "edge": 1.51,
+    "edge": 1.5,
     "enough": false
    }
   },
   {
    "signal": "composite: бичачий",
    "d1": {
-    "n": 5,
-    "hit": 80,
-    "base_hit": 45.6,
-    "edge": 6.95,
+    "n": 6,
+    "hit": 83.3,
+    "base_hit": 46.7,
+    "edge": 6.45,
     "enough": false
    },
    "d7": {
     "n": 3,
     "hit": 66.7,
     "base_hit": 43.8,
-    "edge": 3.65,
+    "edge": 3.64,
     "enough": false
    }
   },
   {
    "signal": "donchian: пробій вгору",
    "d1": {
-    "n": 5,
-    "hit": 40,
-    "base_hit": 47.2,
-    "edge": 2.03,
+    "n": 6,
+    "hit": 50,
+    "base_hit": 47.9,
+    "edge": 2.35,
     "enough": false
    },
    "d7": {
@@ -314,15 +314,15 @@
    "d1": {
     "n": 1,
     "hit": 100,
-    "base_hit": 44.4,
-    "edge": 12.29,
+    "base_hit": 44.7,
+    "edge": 12.28,
     "enough": false
    },
    "d7": {
     "n": 1,
     "hit": 100,
     "base_hit": 43.8,
-    "edge": 2.01,
+    "edge": 2,
     "enough": false
    }
   },
@@ -331,15 +331,15 @@
    "d1": {
     "n": 1,
     "hit": 100,
-    "base_hit": 44.4,
-    "edge": 24,
+    "base_hit": 44.7,
+    "edge": 23.99,
     "enough": false
    },
    "d7": {
     "n": 1,
     "hit": 0,
     "base_hit": 43.8,
-    "edge": -3.67,
+    "edge": -3.68,
     "enough": false
    }
   },
@@ -348,15 +348,15 @@
    "d1": {
     "n": 2,
     "hit": 0,
-    "base_hit": 44.4,
-    "edge": -3.33,
+    "base_hit": 44.7,
+    "edge": -3.34,
     "enough": false
    },
    "d7": {
     "n": 1,
     "hit": 0,
     "base_hit": 43.8,
-    "edge": -29.78,
+    "edge": -29.79,
     "enough": false
    }
   },
@@ -365,8 +365,15 @@
    "d1": {
     "n": 1,
     "hit": 100,
-    "base_hit": 55.3,
-    "edge": 0.13,
+    "base_hit": 55.1,
+    "edge": 0.15,
+    "enough": false
+   },
+   "d7": {
+    "n": 1,
+    "hit": 0,
+    "base_hit": 61.4,
+    "edge": -4.41,
     "enough": false
    }
   }
