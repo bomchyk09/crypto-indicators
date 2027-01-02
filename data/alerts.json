@@ -1,0 +1,299 @@
+{
+ "generated_utc": "2027-01-02T10:55:50.014Z",
+ "latest_generated_utc": "2027-01-02T10:55:12.072Z",
+ "latest_age_h": 0.01,
+ "closed_candle_utc": "2027-01-01",
+ "setups_window_from": "2027-01-01T10:40Z",
+ "thresholds": {
+  "core": {
+   "name": "BTC/ETH",
+   "coins": [
+    "BTC",
+    "ETH"
+   ],
+   "price_pct": 5,
+   "volume_x": 2,
+   "range30": true
+  },
+  "main": {
+   "name": "основний список",
+   "coins": [
+    "SOL",
+    "ATOM",
+    "AVAX",
+    "JUP",
+    "NEAR",
+    "ONDO"
+   ],
+   "price_pct": 10,
+   "volume_x": 2
+  },
+  "extended": {
+   "name": "розширений список",
+   "price_pct": 15
+  }
+ },
+ "alerts": [
+  {
+   "kind": "дані",
+   "level": "попередження",
+   "asset": "ZIL",
+   "text": "ZIL: звірка: друга біржа не має цієї пари"
+  },
+  {
+   "kind": "внутрішньодобовий рух",
+   "asset": "BTC",
+   "group": "BTC/ETH",
+   "direction": "вниз",
+   "value_pct": -5.82,
+   "at": "2027-01-02T00:00Z",
+   "now_pct": -4.87,
+   "threshold_pct": 5,
+   "window": "2027-01-01T11:00Z – 2027-01-02T11:00Z"
+  },
+  {
+   "kind": "ціна 24 год",
+   "asset": "ETH",
+   "group": "BTC/ETH",
+   "value_pct": -5.83,
+   "threshold_pct": 5,
+   "at": "2027-01-02T10:00Z",
+   "source": "Binance"
+  },
+  {
+   "kind": "ціна 24 год",
+   "asset": "ZIL",
+   "group": "розширений список",
+   "value_pct": -15.62,
+   "threshold_pct": 15,
+   "at": "2027-01-02T10:00Z",
+   "source": "Binance"
+  }
+ ],
+ "observed": [
+  {
+   "kind": "сигнал",
+   "asset": "BTC",
+   "type": "composite",
+   "from": "нейтральний",
+   "to": "ведмежий",
+   "close": 47381,
+   "candle_utc": "2027-01-01",
+   "run_utc": "2027-01-02T00:41:35.593Z",
+   "source": "Binance"
+  }
+ ],
+ "broad_move": {},
+ "checked": {
+  "BTC": {
+   "group": "BTC/ETH",
+   "price_pct": 5,
+   "change_24h_pct": -4.87,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 0.51,
+   "intraday_down_pct": -5.82,
+   "volume_x": 0.6,
+   "range30": {
+    "high": 60751.05,
+    "low": 40832.87
+   }
+  },
+  "ETH": {
+   "group": "BTC/ETH",
+   "price_pct": 5,
+   "change_24h_pct": -5.83,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 2.93,
+   "intraday_down_pct": -6.16,
+   "volume_x": 0.62,
+   "range30": {
+    "high": 1698.48,
+    "low": 1243.2
+   }
+  },
+  "SOL": {
+   "group": "основний список",
+   "price_pct": 10,
+   "change_24h_pct": -5.54,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 3.25,
+   "intraday_down_pct": -5.87,
+   "volume_x": 0.51
+  },
+  "BNB": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -3.17,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 1.04,
+   "intraday_down_pct": -4.9
+  },
+  "AVAX": {
+   "group": "основний список",
+   "price_pct": 10,
+   "change_24h_pct": -6,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 4.03,
+   "intraday_down_pct": -6.14,
+   "volume_x": 0.54
+  },
+  "ATOM": {
+   "group": "основний список",
+   "price_pct": 10,
+   "change_24h_pct": -6.88,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 1.37,
+   "intraday_down_pct": -8.87,
+   "volume_x": 0.32
+  },
+  "NEAR": {
+   "group": "основний список",
+   "price_pct": 10,
+   "change_24h_pct": -9.07,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 8.42,
+   "intraday_down_pct": -9.78,
+   "volume_x": 0.85
+  },
+  "ADA": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -8.61,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 5.5,
+   "intraday_down_pct": -8.92
+  },
+  "ALGO": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -4.95,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 4.03,
+   "intraday_down_pct": -8.88
+  },
+  "TRX": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -1.5,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 0.84,
+   "intraday_down_pct": -2.06
+  },
+  "JUP": {
+   "group": "основний список",
+   "price_pct": 10,
+   "change_24h_pct": -7.77,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 7.19,
+   "intraday_down_pct": -8.48,
+   "volume_x": 0.85
+  },
+  "EGLD": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -5.4,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 2.78,
+   "intraday_down_pct": -8.8
+  },
+  "INJ": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -8.92,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 3.68,
+   "intraday_down_pct": -10.14
+  },
+  "DOT": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -7.95,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 4.41,
+   "intraday_down_pct": -8.32
+  },
+  "VET": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -4.84,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 2.6,
+   "intraday_down_pct": -6.39
+  },
+  "PUMP": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -2.31,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 10.67,
+   "intraday_down_pct": -5.54
+  },
+  "APT": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -8.02,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 4.04,
+   "intraday_down_pct": -8.69
+  },
+  "HBAR": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -6.07,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 3.01,
+   "intraday_down_pct": -6.48
+  },
+  "ONDO": {
+   "group": "основний список",
+   "price_pct": 10,
+   "change_24h_pct": -8.11,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 6.92,
+   "intraday_down_pct": -8.83,
+   "volume_x": 0.58
+  },
+  "SUI": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -6.6,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 4.61,
+   "intraday_down_pct": -7.23
+  },
+  "FIL": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -6.84,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 1.19,
+   "intraday_down_pct": -7.89
+  },
+  "RSR": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -7.72,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 4.2,
+   "intraday_down_pct": -8.33
+  },
+  "ZIL": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -15.62,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 0.51,
+   "intraday_down_pct": -16.33
+  },
+  "LINK": {
+   "group": "розширений список",
+   "price_pct": 15,
+   "change_24h_pct": -6.19,
+   "change_24h_at": "2027-01-02T10:00Z",
+   "intraday_up_pct": 3.86,
+   "intraday_down_pct": -6.5
+  }
+ },
+ "not_checked": [],
+ "scope": "лише 24 монети бота; монети поза ботом, TOTAL і ринкові метрики перевіряє Claude"
+}
